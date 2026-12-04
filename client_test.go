@@ -88,7 +88,7 @@ func TestAuthenticationClient(t *testing.T) {
 		t.Fatal(err)
 	}
 	username := openapi_types.Email("user@example.com")
-	if _, err := client.Authentication.LoginWithResponse(context.Background(), authentication.LoginJSONRequestBody{Username: &username, Password: "password"}); err != nil {
+	if _, err := client.Authentication.LoginWithResponse(context.Background(), authentication.LoginJSONRequestBody{Username: username, Password: "password"}); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -108,7 +108,7 @@ func TestAuthenticationDefaultBaseURL(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := client.Authentication.LoginWithResponse(context.Background(), authentication.LoginJSONRequestBody{Password: "password"}); err != nil {
+	if _, err := client.Authentication.LoginWithResponse(context.Background(), authentication.LoginJSONRequestBody{Username: "user@example.com", Password: "password"}); err != nil {
 		t.Fatal(err)
 	}
 	if host != "core.flashstart.com" {

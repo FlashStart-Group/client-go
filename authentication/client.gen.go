@@ -68,6 +68,16 @@ type UnauthorizedResponse struct {
 	union json.RawMessage
 }
 
+// RegenerateBackupCodesJSONBody defines parameters for RegenerateBackupCodes.
+type RegenerateBackupCodesJSONBody struct {
+	Token string `json:"token"`
+}
+
+// DisableTwoFactorJSONBody defines parameters for DisableTwoFactor.
+type DisableTwoFactorJSONBody struct {
+	Token string `json:"token"`
+}
+
 // EnableTwoFactorJSONBody defines parameters for EnableTwoFactor.
 type EnableTwoFactorJSONBody struct {
 	Token string `json:"token"`
@@ -109,9 +119,9 @@ type ReplaceDelegatedAccessAssignmentsJSONBody struct {
 
 // LoginJSONBody defines parameters for Login.
 type LoginJSONBody struct {
-	Password       string               `json:"password"`
-	TwoFactorToken *string              `json:"twoFactorToken,omitempty"`
-	Username       *openapi_types.Email `json:"username,omitempty"`
+	Password       string              `json:"password"`
+	TwoFactorToken *string             `json:"twoFactorToken,omitempty"`
+	Username       openapi_types.Email `json:"username"`
 }
 
 // LogoutJSONBody defines parameters for Logout.
@@ -166,6 +176,12 @@ type ResetPasswordJSONBody struct {
 	UserId         openapi_types.UUID `json:"userId"`
 	Username       string             `json:"username"`
 }
+
+// RegenerateBackupCodesJSONRequestBody defines body for RegenerateBackupCodes for application/json ContentType.
+type RegenerateBackupCodesJSONRequestBody RegenerateBackupCodesJSONBody
+
+// DisableTwoFactorJSONRequestBody defines body for DisableTwoFactor for application/json ContentType.
+type DisableTwoFactorJSONRequestBody DisableTwoFactorJSONBody
 
 // EnableTwoFactorJSONRequestBody defines body for EnableTwoFactor for application/json ContentType.
 type EnableTwoFactorJSONRequestBody EnableTwoFactorJSONBody
@@ -338,11 +354,15 @@ type ClientInterface interface {
 	// GetCurrentOrganization request
 	GetCurrentOrganization(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// RegenerateBackupCodes request
-	RegenerateBackupCodes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// RegenerateBackupCodesWithBody request with any body
+	RegenerateBackupCodesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DisableTwoFactor request
-	DisableTwoFactor(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	RegenerateBackupCodes(ctx context.Context, body RegenerateBackupCodesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DisableTwoFactorWithBody request with any body
+	DisableTwoFactorWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	DisableTwoFactor(ctx context.Context, body DisableTwoFactorJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EnableTwoFactorWithBody request with any body
 	EnableTwoFactorWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -457,8 +477,8 @@ func (c *Client) GetCurrentOrganization(ctx context.Context, reqEditors ...Reque
 	return c.Client.Do(req)
 }
 
-func (c *Client) RegenerateBackupCodes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRegenerateBackupCodesRequest(c.Server)
+func (c *Client) RegenerateBackupCodesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRegenerateBackupCodesRequestWithBody(c.Server, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -469,8 +489,32 @@ func (c *Client) RegenerateBackupCodes(ctx context.Context, reqEditors ...Reques
 	return c.Client.Do(req)
 }
 
-func (c *Client) DisableTwoFactor(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDisableTwoFactorRequest(c.Server)
+func (c *Client) RegenerateBackupCodes(ctx context.Context, body RegenerateBackupCodesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRegenerateBackupCodesRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) DisableTwoFactorWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDisableTwoFactorRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) DisableTwoFactor(ctx context.Context, body DisableTwoFactorJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDisableTwoFactorRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -952,8 +996,19 @@ func NewGetCurrentOrganizationRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
-// NewRegenerateBackupCodesRequest generates requests for RegenerateBackupCodes
-func NewRegenerateBackupCodesRequest(server string) (*http.Request, error) {
+// NewRegenerateBackupCodesRequest calls the generic RegenerateBackupCodes builder with application/json body
+func NewRegenerateBackupCodesRequest(server string, body RegenerateBackupCodesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRegenerateBackupCodesRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewRegenerateBackupCodesRequestWithBody generates requests for RegenerateBackupCodes with any type of body
+func NewRegenerateBackupCodesRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -971,16 +1026,29 @@ func NewRegenerateBackupCodesRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
 
+	req.Header.Add("Content-Type", contentType)
+
 	return req, nil
 }
 
-// NewDisableTwoFactorRequest generates requests for DisableTwoFactor
-func NewDisableTwoFactorRequest(server string) (*http.Request, error) {
+// NewDisableTwoFactorRequest calls the generic DisableTwoFactor builder with application/json body
+func NewDisableTwoFactorRequest(server string, body DisableTwoFactorJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDisableTwoFactorRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewDisableTwoFactorRequestWithBody generates requests for DisableTwoFactor with any type of body
+func NewDisableTwoFactorRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -998,10 +1066,12 @@ func NewDisableTwoFactorRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -2012,11 +2082,15 @@ type ClientWithResponsesInterface interface {
 	// GetCurrentOrganizationWithResponse request
 	GetCurrentOrganizationWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetCurrentOrganizationResponse, error)
 
-	// RegenerateBackupCodesWithResponse request
-	RegenerateBackupCodesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*RegenerateBackupCodesResponse, error)
+	// RegenerateBackupCodesWithBodyWithResponse request with any body
+	RegenerateBackupCodesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RegenerateBackupCodesResponse, error)
 
-	// DisableTwoFactorWithResponse request
-	DisableTwoFactorWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DisableTwoFactorResponse, error)
+	RegenerateBackupCodesWithResponse(ctx context.Context, body RegenerateBackupCodesJSONRequestBody, reqEditors ...RequestEditorFn) (*RegenerateBackupCodesResponse, error)
+
+	// DisableTwoFactorWithBodyWithResponse request with any body
+	DisableTwoFactorWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DisableTwoFactorResponse, error)
+
+	DisableTwoFactorWithResponse(ctx context.Context, body DisableTwoFactorJSONRequestBody, reqEditors ...RequestEditorFn) (*DisableTwoFactorResponse, error)
 
 	// EnableTwoFactorWithBodyWithResponse request with any body
 	EnableTwoFactorWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EnableTwoFactorResponse, error)
@@ -2158,6 +2232,7 @@ type RegenerateBackupCodesResponse struct {
 	}
 	JSON401 *UnauthorizedResponse
 	JSON403 *ForbiddenResponse
+	JSON422 *BadRequestResponse
 	JSON500 *ServerErrorResponse
 }
 
@@ -2185,6 +2260,7 @@ type DisableTwoFactorResponse struct {
 	}
 	JSON401 *UnauthorizedResponse
 	JSON403 *ForbiddenResponse
+	JSON422 *BadRequestResponse
 	JSON500 *ServerErrorResponse
 }
 
@@ -3029,18 +3105,34 @@ func (c *ClientWithResponses) GetCurrentOrganizationWithResponse(ctx context.Con
 	return ParseGetCurrentOrganizationResponse(rsp)
 }
 
-// RegenerateBackupCodesWithResponse request returning *RegenerateBackupCodesResponse
-func (c *ClientWithResponses) RegenerateBackupCodesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*RegenerateBackupCodesResponse, error) {
-	rsp, err := c.RegenerateBackupCodes(ctx, reqEditors...)
+// RegenerateBackupCodesWithBodyWithResponse request with arbitrary body returning *RegenerateBackupCodesResponse
+func (c *ClientWithResponses) RegenerateBackupCodesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RegenerateBackupCodesResponse, error) {
+	rsp, err := c.RegenerateBackupCodesWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseRegenerateBackupCodesResponse(rsp)
 }
 
-// DisableTwoFactorWithResponse request returning *DisableTwoFactorResponse
-func (c *ClientWithResponses) DisableTwoFactorWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DisableTwoFactorResponse, error) {
-	rsp, err := c.DisableTwoFactor(ctx, reqEditors...)
+func (c *ClientWithResponses) RegenerateBackupCodesWithResponse(ctx context.Context, body RegenerateBackupCodesJSONRequestBody, reqEditors ...RequestEditorFn) (*RegenerateBackupCodesResponse, error) {
+	rsp, err := c.RegenerateBackupCodes(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRegenerateBackupCodesResponse(rsp)
+}
+
+// DisableTwoFactorWithBodyWithResponse request with arbitrary body returning *DisableTwoFactorResponse
+func (c *ClientWithResponses) DisableTwoFactorWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DisableTwoFactorResponse, error) {
+	rsp, err := c.DisableTwoFactorWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDisableTwoFactorResponse(rsp)
+}
+
+func (c *ClientWithResponses) DisableTwoFactorWithResponse(ctx context.Context, body DisableTwoFactorJSONRequestBody, reqEditors ...RequestEditorFn) (*DisableTwoFactorResponse, error) {
+	rsp, err := c.DisableTwoFactor(ctx, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -3465,6 +3557,13 @@ func ParseRegenerateBackupCodesResponse(rsp *http.Response) (*RegenerateBackupCo
 		}
 		response.JSON403 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ServerErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -3513,6 +3612,13 @@ func ParseDisableTwoFactorResponse(rsp *http.Response) (*DisableTwoFactorRespons
 			return nil, err
 		}
 		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ServerErrorResponse

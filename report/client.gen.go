@@ -4,6 +4,7 @@
 package report
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -113,6 +114,18 @@ const (
 	GetProfilesReportParamsMetricBlocked    GetProfilesReportParamsMetric = "blocked"
 	GetProfilesReportParamsMetricRequests   GetProfilesReportParamsMetric = "requests"
 	GetProfilesReportParamsMetricUnresolved GetProfilesReportParamsMetric = "unresolved"
+)
+
+// Defines values for CreateScheduledReportJSONBodyInterval.
+const (
+	CreateScheduledReportJSONBodyIntervalLast7Days CreateScheduledReportJSONBodyInterval = "last_7_days"
+	CreateScheduledReportJSONBodyIntervalLastDay   CreateScheduledReportJSONBodyInterval = "last_day"
+)
+
+// Defines values for UpdateScheduledReportJSONBodyInterval.
+const (
+	UpdateScheduledReportJSONBodyIntervalLast7Days UpdateScheduledReportJSONBodyInterval = "last_7_days"
+	UpdateScheduledReportJSONBodyIntervalLastDay   UpdateScheduledReportJSONBodyInterval = "last_day"
 )
 
 // Defines values for GetStatisticsParamsGranularity.
@@ -314,6 +327,92 @@ type GetProfilesReportParamsPolicyIds0 = openapi_types.UUID
 // GetProfilesReportParamsPolicyIds1 defines parameters for GetProfilesReport.
 type GetProfilesReportParamsPolicyIds1 = []openapi_types.UUID
 
+// ListScheduledReportsParams defines parameters for ListScheduledReports.
+type ListScheduledReportsParams struct {
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+	Enabled        *bool               `form:"enabled,omitempty" json:"enabled,omitempty"`
+}
+
+// CreateScheduledReportJSONBody defines parameters for CreateScheduledReport.
+type CreateScheduledReportJSONBody struct {
+	DaysOfWeek []int                                  `json:"daysOfWeek"`
+	Enabled    *bool                                  `json:"enabled,omitempty"`
+	Interval   *CreateScheduledReportJSONBodyInterval `json:"interval,omitempty"`
+	Language   *string                                `json:"language,omitempty"`
+	NetworkIds *[]openapi_types.UUID                  `json:"networkIds,omitempty"`
+	PolicyIds  *[]openapi_types.UUID                  `json:"policyIds,omitempty"`
+	Recipients []openapi_types.Email                  `json:"recipients"`
+	Reports    []string                               `json:"reports"`
+
+	// TimeRangeEnd Local end time on the hour, or 24:00 for the end of the day.
+	TimeRangeEnd *string `json:"timeRangeEnd,omitempty"`
+
+	// TimeRangeStart Local start time on the hour, in HH:00 format.
+	TimeRangeStart *string `json:"timeRangeStart,omitempty"`
+	Timezone       *string `json:"timezone,omitempty"`
+	Title          string  `json:"title"`
+}
+
+// CreateScheduledReportParams defines parameters for CreateScheduledReport.
+type CreateScheduledReportParams struct {
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
+// CreateScheduledReportJSONBodyInterval defines parameters for CreateScheduledReport.
+type CreateScheduledReportJSONBodyInterval string
+
+// DeleteScheduledReportParams defines parameters for DeleteScheduledReport.
+type DeleteScheduledReportParams struct {
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
+// GetScheduledReportParams defines parameters for GetScheduledReport.
+type GetScheduledReportParams struct {
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
+// UpdateScheduledReportJSONBody defines parameters for UpdateScheduledReport.
+type UpdateScheduledReportJSONBody struct {
+	DaysOfWeek *[]int                                 `json:"daysOfWeek,omitempty"`
+	Enabled    *bool                                  `json:"enabled,omitempty"`
+	Interval   *UpdateScheduledReportJSONBodyInterval `json:"interval,omitempty"`
+	Language   *string                                `json:"language,omitempty"`
+
+	// NetworkIds An empty list selects all networks. Omit to leave unchanged.
+	NetworkIds *[]openapi_types.UUID `json:"networkIds,omitempty"`
+
+	// PolicyIds An empty list selects all policies. Omit to leave unchanged.
+	PolicyIds  *[]openapi_types.UUID  `json:"policyIds,omitempty"`
+	Recipients *[]openapi_types.Email `json:"recipients,omitempty"`
+	Reports    *[]string              `json:"reports,omitempty"`
+
+	// TimeRangeEnd Local end time on the hour, or 24:00 for the end of the day.
+	TimeRangeEnd *string `json:"timeRangeEnd,omitempty"`
+
+	// TimeRangeStart Local start time on the hour, in HH:00 format.
+	TimeRangeStart *string `json:"timeRangeStart,omitempty"`
+	Timezone       *string `json:"timezone,omitempty"`
+	Title          *string `json:"title,omitempty"`
+}
+
+// UpdateScheduledReportParams defines parameters for UpdateScheduledReport.
+type UpdateScheduledReportParams struct {
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
+// UpdateScheduledReportJSONBodyInterval defines parameters for UpdateScheduledReport.
+type UpdateScheduledReportJSONBodyInterval string
+
+// ToggleScheduledReportJSONBody defines parameters for ToggleScheduledReport.
+type ToggleScheduledReportJSONBody struct {
+	Enabled bool `json:"enabled"`
+}
+
+// ToggleScheduledReportParams defines parameters for ToggleScheduledReport.
+type ToggleScheduledReportParams struct {
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
 // GetStatisticsParams defines parameters for GetStatistics.
 type GetStatisticsParams struct {
 	Start           time.Time                       `form:"start" json:"start"`
@@ -326,6 +425,15 @@ type GetStatisticsParams struct {
 
 // GetStatisticsParamsGranularity defines parameters for GetStatistics.
 type GetStatisticsParamsGranularity string
+
+// CreateScheduledReportJSONRequestBody defines body for CreateScheduledReport for application/json ContentType.
+type CreateScheduledReportJSONRequestBody CreateScheduledReportJSONBody
+
+// UpdateScheduledReportJSONRequestBody defines body for UpdateScheduledReport for application/json ContentType.
+type UpdateScheduledReportJSONRequestBody UpdateScheduledReportJSONBody
+
+// ToggleScheduledReportJSONRequestBody defines body for ToggleScheduledReport for application/json ContentType.
+type ToggleScheduledReportJSONRequestBody ToggleScheduledReportJSONBody
 
 // AsMissingCredentialsErrorBody returns the union data inside the UnauthorizedResponse as a MissingCredentialsErrorBody
 func (t UnauthorizedResponse) AsMissingCredentialsErrorBody() (MissingCredentialsErrorBody, error) {
@@ -483,6 +591,30 @@ type ClientInterface interface {
 	// GetProfilesReport request
 	GetProfilesReport(ctx context.Context, params *GetProfilesReportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListScheduledReports request
+	ListScheduledReports(ctx context.Context, params *ListScheduledReportsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateScheduledReportWithBody request with any body
+	CreateScheduledReportWithBody(ctx context.Context, params *CreateScheduledReportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateScheduledReport(ctx context.Context, params *CreateScheduledReportParams, body CreateScheduledReportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteScheduledReport request
+	DeleteScheduledReport(ctx context.Context, id openapi_types.UUID, params *DeleteScheduledReportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetScheduledReport request
+	GetScheduledReport(ctx context.Context, id openapi_types.UUID, params *GetScheduledReportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateScheduledReportWithBody request with any body
+	UpdateScheduledReportWithBody(ctx context.Context, id openapi_types.UUID, params *UpdateScheduledReportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateScheduledReport(ctx context.Context, id openapi_types.UUID, params *UpdateScheduledReportParams, body UpdateScheduledReportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ToggleScheduledReportWithBody request with any body
+	ToggleScheduledReportWithBody(ctx context.Context, id openapi_types.UUID, params *ToggleScheduledReportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ToggleScheduledReport(ctx context.Context, id openapi_types.UUID, params *ToggleScheduledReportParams, body ToggleScheduledReportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetStatistics request
 	GetStatistics(ctx context.Context, params *GetStatisticsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
@@ -561,6 +693,114 @@ func (c *Client) GetRequestsPerEdns(ctx context.Context, params *GetRequestsPerE
 
 func (c *Client) GetProfilesReport(ctx context.Context, params *GetProfilesReportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetProfilesReportRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListScheduledReports(ctx context.Context, params *ListScheduledReportsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListScheduledReportsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateScheduledReportWithBody(ctx context.Context, params *CreateScheduledReportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateScheduledReportRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateScheduledReport(ctx context.Context, params *CreateScheduledReportParams, body CreateScheduledReportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateScheduledReportRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) DeleteScheduledReport(ctx context.Context, id openapi_types.UUID, params *DeleteScheduledReportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteScheduledReportRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetScheduledReport(ctx context.Context, id openapi_types.UUID, params *GetScheduledReportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetScheduledReportRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateScheduledReportWithBody(ctx context.Context, id openapi_types.UUID, params *UpdateScheduledReportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateScheduledReportRequestWithBody(c.Server, id, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateScheduledReport(ctx context.Context, id openapi_types.UUID, params *UpdateScheduledReportParams, body UpdateScheduledReportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateScheduledReportRequest(c.Server, id, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ToggleScheduledReportWithBody(ctx context.Context, id openapi_types.UUID, params *ToggleScheduledReportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewToggleScheduledReportRequestWithBody(c.Server, id, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ToggleScheduledReport(ctx context.Context, id openapi_types.UUID, params *ToggleScheduledReportParams, body ToggleScheduledReportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewToggleScheduledReportRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1636,6 +1876,383 @@ func NewGetProfilesReportRequest(server string, params *GetProfilesReportParams)
 	return req, nil
 }
 
+// NewListScheduledReportsRequest generates requests for ListScheduledReports
+func NewListScheduledReportsRequest(server string, params *ListScheduledReportsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/schedules")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Enabled != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "enabled", runtime.ParamLocationQuery, *params.Enabled); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateScheduledReportRequest calls the generic CreateScheduledReport builder with application/json body
+func NewCreateScheduledReportRequest(server string, params *CreateScheduledReportParams, body CreateScheduledReportJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateScheduledReportRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateScheduledReportRequestWithBody generates requests for CreateScheduledReport with any type of body
+func NewCreateScheduledReportRequestWithBody(server string, params *CreateScheduledReportParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/schedules")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteScheduledReportRequest generates requests for DeleteScheduledReport
+func NewDeleteScheduledReportRequest(server string, id openapi_types.UUID, params *DeleteScheduledReportParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/schedules/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetScheduledReportRequest generates requests for GetScheduledReport
+func NewGetScheduledReportRequest(server string, id openapi_types.UUID, params *GetScheduledReportParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/schedules/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateScheduledReportRequest calls the generic UpdateScheduledReport builder with application/json body
+func NewUpdateScheduledReportRequest(server string, id openapi_types.UUID, params *UpdateScheduledReportParams, body UpdateScheduledReportJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateScheduledReportRequestWithBody(server, id, params, "application/json", bodyReader)
+}
+
+// NewUpdateScheduledReportRequestWithBody generates requests for UpdateScheduledReport with any type of body
+func NewUpdateScheduledReportRequestWithBody(server string, id openapi_types.UUID, params *UpdateScheduledReportParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/schedules/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("PATCH", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewToggleScheduledReportRequest calls the generic ToggleScheduledReport builder with application/json body
+func NewToggleScheduledReportRequest(server string, id openapi_types.UUID, params *ToggleScheduledReportParams, body ToggleScheduledReportJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewToggleScheduledReportRequestWithBody(server, id, params, "application/json", bodyReader)
+}
+
+// NewToggleScheduledReportRequestWithBody generates requests for ToggleScheduledReport with any type of body
+func NewToggleScheduledReportRequestWithBody(server string, id openapi_types.UUID, params *ToggleScheduledReportParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/schedules/%s/toggle", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetStatisticsRequest generates requests for GetStatistics
 func NewGetStatisticsRequest(server string, params *GetStatisticsParams) (*http.Request, error) {
 	var err error
@@ -1820,6 +2437,30 @@ type ClientWithResponsesInterface interface {
 
 	// GetProfilesReportWithResponse request
 	GetProfilesReportWithResponse(ctx context.Context, params *GetProfilesReportParams, reqEditors ...RequestEditorFn) (*GetProfilesReportResponse, error)
+
+	// ListScheduledReportsWithResponse request
+	ListScheduledReportsWithResponse(ctx context.Context, params *ListScheduledReportsParams, reqEditors ...RequestEditorFn) (*ListScheduledReportsResponse, error)
+
+	// CreateScheduledReportWithBodyWithResponse request with any body
+	CreateScheduledReportWithBodyWithResponse(ctx context.Context, params *CreateScheduledReportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateScheduledReportResponse, error)
+
+	CreateScheduledReportWithResponse(ctx context.Context, params *CreateScheduledReportParams, body CreateScheduledReportJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateScheduledReportResponse, error)
+
+	// DeleteScheduledReportWithResponse request
+	DeleteScheduledReportWithResponse(ctx context.Context, id openapi_types.UUID, params *DeleteScheduledReportParams, reqEditors ...RequestEditorFn) (*DeleteScheduledReportResponse, error)
+
+	// GetScheduledReportWithResponse request
+	GetScheduledReportWithResponse(ctx context.Context, id openapi_types.UUID, params *GetScheduledReportParams, reqEditors ...RequestEditorFn) (*GetScheduledReportResponse, error)
+
+	// UpdateScheduledReportWithBodyWithResponse request with any body
+	UpdateScheduledReportWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, params *UpdateScheduledReportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateScheduledReportResponse, error)
+
+	UpdateScheduledReportWithResponse(ctx context.Context, id openapi_types.UUID, params *UpdateScheduledReportParams, body UpdateScheduledReportJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateScheduledReportResponse, error)
+
+	// ToggleScheduledReportWithBodyWithResponse request with any body
+	ToggleScheduledReportWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, params *ToggleScheduledReportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ToggleScheduledReportResponse, error)
+
+	ToggleScheduledReportWithResponse(ctx context.Context, id openapi_types.UUID, params *ToggleScheduledReportParams, body ToggleScheduledReportJSONRequestBody, reqEditors ...RequestEditorFn) (*ToggleScheduledReportResponse, error)
 
 	// GetStatisticsWithResponse request
 	GetStatisticsWithResponse(ctx context.Context, params *GetStatisticsParams, reqEditors ...RequestEditorFn) (*GetStatisticsResponse, error)
@@ -2167,6 +2808,332 @@ func (r GetProfilesReportResponse) StatusCode() int {
 	return 0
 }
 
+type ListScheduledReportsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *[]struct {
+		Config     map[string]interface{}          `json:"config"`
+		CreatedAt  time.Time                       `json:"createdAt"`
+		DaysOfWeek []int                           `json:"daysOfWeek"`
+		Enabled    bool                            `json:"enabled"`
+		Id         openapi_types.UUID              `json:"id"`
+		Interval   ListScheduledReports200Interval `json:"interval"`
+		Language   string                          `json:"language"`
+		Networks   *[]struct {
+			Id        openapi_types.UUID `json:"id"`
+			NetworkId openapi_types.UUID `json:"networkId"`
+		} `json:"networks,omitempty"`
+		OrganizationId openapi_types.UUID `json:"organizationId"`
+		Policies       *[]struct {
+			Id       openapi_types.UUID `json:"id"`
+			PolicyId openapi_types.UUID `json:"policyId"`
+		} `json:"policies,omitempty"`
+		Recipients *[]struct {
+			Email openapi_types.Email `json:"email"`
+			Id    openapi_types.UUID  `json:"id"`
+		} `json:"recipients,omitempty"`
+		Reports *[]struct {
+			Id         openapi_types.UUID `json:"id"`
+			ReportType string             `json:"reportType"`
+		} `json:"reports,omitempty"`
+		TimeRangeEnd   string             `json:"timeRangeEnd"`
+		TimeRangeStart string             `json:"timeRangeStart"`
+		Timezone       string             `json:"timezone"`
+		Title          string             `json:"title"`
+		Type           string             `json:"type"`
+		UpdatedAt      time.Time          `json:"updatedAt"`
+		UserId         openapi_types.UUID `json:"userId"`
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON422 *BadRequestResponse
+	JSON500 *ServerErrorResponse
+}
+type ListScheduledReports200Interval string
+
+// Status returns HTTPResponse.Status
+func (r ListScheduledReportsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListScheduledReportsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CreateScheduledReportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *struct {
+		Config     map[string]interface{}           `json:"config"`
+		CreatedAt  time.Time                        `json:"createdAt"`
+		DaysOfWeek []int                            `json:"daysOfWeek"`
+		Enabled    bool                             `json:"enabled"`
+		Id         openapi_types.UUID               `json:"id"`
+		Interval   CreateScheduledReport201Interval `json:"interval"`
+		Language   string                           `json:"language"`
+		Networks   *[]struct {
+			Id        openapi_types.UUID `json:"id"`
+			NetworkId openapi_types.UUID `json:"networkId"`
+		} `json:"networks,omitempty"`
+		OrganizationId openapi_types.UUID `json:"organizationId"`
+		Policies       *[]struct {
+			Id       openapi_types.UUID `json:"id"`
+			PolicyId openapi_types.UUID `json:"policyId"`
+		} `json:"policies,omitempty"`
+		Recipients *[]struct {
+			Email openapi_types.Email `json:"email"`
+			Id    openapi_types.UUID  `json:"id"`
+		} `json:"recipients,omitempty"`
+		Reports *[]struct {
+			Id         openapi_types.UUID `json:"id"`
+			ReportType string             `json:"reportType"`
+		} `json:"reports,omitempty"`
+		TimeRangeEnd   string             `json:"timeRangeEnd"`
+		TimeRangeStart string             `json:"timeRangeStart"`
+		Timezone       string             `json:"timezone"`
+		Title          string             `json:"title"`
+		Type           string             `json:"type"`
+		UpdatedAt      time.Time          `json:"updatedAt"`
+		UserId         openapi_types.UUID `json:"userId"`
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON422 *BadRequestResponse
+	JSON500 *ServerErrorResponse
+}
+type CreateScheduledReport201Interval string
+
+// Status returns HTTPResponse.Status
+func (r CreateScheduledReportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateScheduledReportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type DeleteScheduledReportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON401      *UnauthorizedResponse
+	JSON403      *ForbiddenResponse
+	JSON404      *NotFoundResponse
+	JSON422      *BadRequestResponse
+	JSON500      *ServerErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteScheduledReportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteScheduledReportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetScheduledReportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		Config     map[string]interface{}        `json:"config"`
+		CreatedAt  time.Time                     `json:"createdAt"`
+		DaysOfWeek []int                         `json:"daysOfWeek"`
+		Enabled    bool                          `json:"enabled"`
+		Id         openapi_types.UUID            `json:"id"`
+		Interval   GetScheduledReport200Interval `json:"interval"`
+		Language   string                        `json:"language"`
+		Networks   *[]struct {
+			Id        openapi_types.UUID `json:"id"`
+			NetworkId openapi_types.UUID `json:"networkId"`
+		} `json:"networks,omitempty"`
+		OrganizationId openapi_types.UUID `json:"organizationId"`
+		Policies       *[]struct {
+			Id       openapi_types.UUID `json:"id"`
+			PolicyId openapi_types.UUID `json:"policyId"`
+		} `json:"policies,omitempty"`
+		Recipients *[]struct {
+			Email openapi_types.Email `json:"email"`
+			Id    openapi_types.UUID  `json:"id"`
+		} `json:"recipients,omitempty"`
+		Reports *[]struct {
+			Id         openapi_types.UUID `json:"id"`
+			ReportType string             `json:"reportType"`
+		} `json:"reports,omitempty"`
+		TimeRangeEnd   string             `json:"timeRangeEnd"`
+		TimeRangeStart string             `json:"timeRangeStart"`
+		Timezone       string             `json:"timezone"`
+		Title          string             `json:"title"`
+		Type           string             `json:"type"`
+		UpdatedAt      time.Time          `json:"updatedAt"`
+		UserId         openapi_types.UUID `json:"userId"`
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON422 *BadRequestResponse
+	JSON500 *ServerErrorResponse
+}
+type GetScheduledReport200Interval string
+
+// Status returns HTTPResponse.Status
+func (r GetScheduledReportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetScheduledReportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type UpdateScheduledReportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		Config     map[string]interface{}           `json:"config"`
+		CreatedAt  time.Time                        `json:"createdAt"`
+		DaysOfWeek []int                            `json:"daysOfWeek"`
+		Enabled    bool                             `json:"enabled"`
+		Id         openapi_types.UUID               `json:"id"`
+		Interval   UpdateScheduledReport200Interval `json:"interval"`
+		Language   string                           `json:"language"`
+		Networks   *[]struct {
+			Id        openapi_types.UUID `json:"id"`
+			NetworkId openapi_types.UUID `json:"networkId"`
+		} `json:"networks,omitempty"`
+		OrganizationId openapi_types.UUID `json:"organizationId"`
+		Policies       *[]struct {
+			Id       openapi_types.UUID `json:"id"`
+			PolicyId openapi_types.UUID `json:"policyId"`
+		} `json:"policies,omitempty"`
+		Recipients *[]struct {
+			Email openapi_types.Email `json:"email"`
+			Id    openapi_types.UUID  `json:"id"`
+		} `json:"recipients,omitempty"`
+		Reports *[]struct {
+			Id         openapi_types.UUID `json:"id"`
+			ReportType string             `json:"reportType"`
+		} `json:"reports,omitempty"`
+		TimeRangeEnd   string             `json:"timeRangeEnd"`
+		TimeRangeStart string             `json:"timeRangeStart"`
+		Timezone       string             `json:"timezone"`
+		Title          string             `json:"title"`
+		Type           string             `json:"type"`
+		UpdatedAt      time.Time          `json:"updatedAt"`
+		UserId         openapi_types.UUID `json:"userId"`
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON422 *BadRequestResponse
+	JSON500 *ServerErrorResponse
+}
+type UpdateScheduledReport200Interval string
+
+// Status returns HTTPResponse.Status
+func (r UpdateScheduledReportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateScheduledReportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ToggleScheduledReportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		Config     map[string]interface{}           `json:"config"`
+		CreatedAt  time.Time                        `json:"createdAt"`
+		DaysOfWeek []int                            `json:"daysOfWeek"`
+		Enabled    bool                             `json:"enabled"`
+		Id         openapi_types.UUID               `json:"id"`
+		Interval   ToggleScheduledReport200Interval `json:"interval"`
+		Language   string                           `json:"language"`
+		Networks   *[]struct {
+			Id        openapi_types.UUID `json:"id"`
+			NetworkId openapi_types.UUID `json:"networkId"`
+		} `json:"networks,omitempty"`
+		OrganizationId openapi_types.UUID `json:"organizationId"`
+		Policies       *[]struct {
+			Id       openapi_types.UUID `json:"id"`
+			PolicyId openapi_types.UUID `json:"policyId"`
+		} `json:"policies,omitempty"`
+		Recipients *[]struct {
+			Email openapi_types.Email `json:"email"`
+			Id    openapi_types.UUID  `json:"id"`
+		} `json:"recipients,omitempty"`
+		Reports *[]struct {
+			Id         openapi_types.UUID `json:"id"`
+			ReportType string             `json:"reportType"`
+		} `json:"reports,omitempty"`
+		TimeRangeEnd   string             `json:"timeRangeEnd"`
+		TimeRangeStart string             `json:"timeRangeStart"`
+		Timezone       string             `json:"timezone"`
+		Title          string             `json:"title"`
+		Type           string             `json:"type"`
+		UpdatedAt      time.Time          `json:"updatedAt"`
+		UserId         openapi_types.UUID `json:"userId"`
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON422 *BadRequestResponse
+	JSON500 *ServerErrorResponse
+}
+type ToggleScheduledReport200Interval string
+
+// Status returns HTTPResponse.Status
+func (r ToggleScheduledReportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ToggleScheduledReportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type GetStatisticsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -2287,6 +3254,84 @@ func (c *ClientWithResponses) GetProfilesReportWithResponse(ctx context.Context,
 		return nil, err
 	}
 	return ParseGetProfilesReportResponse(rsp)
+}
+
+// ListScheduledReportsWithResponse request returning *ListScheduledReportsResponse
+func (c *ClientWithResponses) ListScheduledReportsWithResponse(ctx context.Context, params *ListScheduledReportsParams, reqEditors ...RequestEditorFn) (*ListScheduledReportsResponse, error) {
+	rsp, err := c.ListScheduledReports(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListScheduledReportsResponse(rsp)
+}
+
+// CreateScheduledReportWithBodyWithResponse request with arbitrary body returning *CreateScheduledReportResponse
+func (c *ClientWithResponses) CreateScheduledReportWithBodyWithResponse(ctx context.Context, params *CreateScheduledReportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateScheduledReportResponse, error) {
+	rsp, err := c.CreateScheduledReportWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateScheduledReportResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateScheduledReportWithResponse(ctx context.Context, params *CreateScheduledReportParams, body CreateScheduledReportJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateScheduledReportResponse, error) {
+	rsp, err := c.CreateScheduledReport(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateScheduledReportResponse(rsp)
+}
+
+// DeleteScheduledReportWithResponse request returning *DeleteScheduledReportResponse
+func (c *ClientWithResponses) DeleteScheduledReportWithResponse(ctx context.Context, id openapi_types.UUID, params *DeleteScheduledReportParams, reqEditors ...RequestEditorFn) (*DeleteScheduledReportResponse, error) {
+	rsp, err := c.DeleteScheduledReport(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteScheduledReportResponse(rsp)
+}
+
+// GetScheduledReportWithResponse request returning *GetScheduledReportResponse
+func (c *ClientWithResponses) GetScheduledReportWithResponse(ctx context.Context, id openapi_types.UUID, params *GetScheduledReportParams, reqEditors ...RequestEditorFn) (*GetScheduledReportResponse, error) {
+	rsp, err := c.GetScheduledReport(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetScheduledReportResponse(rsp)
+}
+
+// UpdateScheduledReportWithBodyWithResponse request with arbitrary body returning *UpdateScheduledReportResponse
+func (c *ClientWithResponses) UpdateScheduledReportWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, params *UpdateScheduledReportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateScheduledReportResponse, error) {
+	rsp, err := c.UpdateScheduledReportWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateScheduledReportResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateScheduledReportWithResponse(ctx context.Context, id openapi_types.UUID, params *UpdateScheduledReportParams, body UpdateScheduledReportJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateScheduledReportResponse, error) {
+	rsp, err := c.UpdateScheduledReport(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateScheduledReportResponse(rsp)
+}
+
+// ToggleScheduledReportWithBodyWithResponse request with arbitrary body returning *ToggleScheduledReportResponse
+func (c *ClientWithResponses) ToggleScheduledReportWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, params *ToggleScheduledReportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ToggleScheduledReportResponse, error) {
+	rsp, err := c.ToggleScheduledReportWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseToggleScheduledReportResponse(rsp)
+}
+
+func (c *ClientWithResponses) ToggleScheduledReportWithResponse(ctx context.Context, id openapi_types.UUID, params *ToggleScheduledReportParams, body ToggleScheduledReportJSONRequestBody, reqEditors ...RequestEditorFn) (*ToggleScheduledReportResponse, error) {
+	rsp, err := c.ToggleScheduledReport(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseToggleScheduledReportResponse(rsp)
 }
 
 // GetStatisticsWithResponse request returning *GetStatisticsResponse
@@ -2803,6 +3848,525 @@ func ParseGetProfilesReportResponse(rsp *http.Response) (*GetProfilesReportRespo
 				Requests       float32             `json:"requests"`
 				Unresolved     float32             `json:"unresolved"`
 			} `json:"profiles"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListScheduledReportsResponse parses an HTTP response from a ListScheduledReportsWithResponse call
+func ParseListScheduledReportsResponse(rsp *http.Response) (*ListScheduledReportsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListScheduledReportsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []struct {
+			Config     map[string]interface{}          `json:"config"`
+			CreatedAt  time.Time                       `json:"createdAt"`
+			DaysOfWeek []int                           `json:"daysOfWeek"`
+			Enabled    bool                            `json:"enabled"`
+			Id         openapi_types.UUID              `json:"id"`
+			Interval   ListScheduledReports200Interval `json:"interval"`
+			Language   string                          `json:"language"`
+			Networks   *[]struct {
+				Id        openapi_types.UUID `json:"id"`
+				NetworkId openapi_types.UUID `json:"networkId"`
+			} `json:"networks,omitempty"`
+			OrganizationId openapi_types.UUID `json:"organizationId"`
+			Policies       *[]struct {
+				Id       openapi_types.UUID `json:"id"`
+				PolicyId openapi_types.UUID `json:"policyId"`
+			} `json:"policies,omitempty"`
+			Recipients *[]struct {
+				Email openapi_types.Email `json:"email"`
+				Id    openapi_types.UUID  `json:"id"`
+			} `json:"recipients,omitempty"`
+			Reports *[]struct {
+				Id         openapi_types.UUID `json:"id"`
+				ReportType string             `json:"reportType"`
+			} `json:"reports,omitempty"`
+			TimeRangeEnd   string             `json:"timeRangeEnd"`
+			TimeRangeStart string             `json:"timeRangeStart"`
+			Timezone       string             `json:"timezone"`
+			Title          string             `json:"title"`
+			Type           string             `json:"type"`
+			UpdatedAt      time.Time          `json:"updatedAt"`
+			UserId         openapi_types.UUID `json:"userId"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateScheduledReportResponse parses an HTTP response from a CreateScheduledReportWithResponse call
+func ParseCreateScheduledReportResponse(rsp *http.Response) (*CreateScheduledReportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateScheduledReportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest struct {
+			Config     map[string]interface{}           `json:"config"`
+			CreatedAt  time.Time                        `json:"createdAt"`
+			DaysOfWeek []int                            `json:"daysOfWeek"`
+			Enabled    bool                             `json:"enabled"`
+			Id         openapi_types.UUID               `json:"id"`
+			Interval   CreateScheduledReport201Interval `json:"interval"`
+			Language   string                           `json:"language"`
+			Networks   *[]struct {
+				Id        openapi_types.UUID `json:"id"`
+				NetworkId openapi_types.UUID `json:"networkId"`
+			} `json:"networks,omitempty"`
+			OrganizationId openapi_types.UUID `json:"organizationId"`
+			Policies       *[]struct {
+				Id       openapi_types.UUID `json:"id"`
+				PolicyId openapi_types.UUID `json:"policyId"`
+			} `json:"policies,omitempty"`
+			Recipients *[]struct {
+				Email openapi_types.Email `json:"email"`
+				Id    openapi_types.UUID  `json:"id"`
+			} `json:"recipients,omitempty"`
+			Reports *[]struct {
+				Id         openapi_types.UUID `json:"id"`
+				ReportType string             `json:"reportType"`
+			} `json:"reports,omitempty"`
+			TimeRangeEnd   string             `json:"timeRangeEnd"`
+			TimeRangeStart string             `json:"timeRangeStart"`
+			Timezone       string             `json:"timezone"`
+			Title          string             `json:"title"`
+			Type           string             `json:"type"`
+			UpdatedAt      time.Time          `json:"updatedAt"`
+			UserId         openapi_types.UUID `json:"userId"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteScheduledReportResponse parses an HTTP response from a DeleteScheduledReportWithResponse call
+func ParseDeleteScheduledReportResponse(rsp *http.Response) (*DeleteScheduledReportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteScheduledReportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetScheduledReportResponse parses an HTTP response from a GetScheduledReportWithResponse call
+func ParseGetScheduledReportResponse(rsp *http.Response) (*GetScheduledReportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetScheduledReportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Config     map[string]interface{}        `json:"config"`
+			CreatedAt  time.Time                     `json:"createdAt"`
+			DaysOfWeek []int                         `json:"daysOfWeek"`
+			Enabled    bool                          `json:"enabled"`
+			Id         openapi_types.UUID            `json:"id"`
+			Interval   GetScheduledReport200Interval `json:"interval"`
+			Language   string                        `json:"language"`
+			Networks   *[]struct {
+				Id        openapi_types.UUID `json:"id"`
+				NetworkId openapi_types.UUID `json:"networkId"`
+			} `json:"networks,omitempty"`
+			OrganizationId openapi_types.UUID `json:"organizationId"`
+			Policies       *[]struct {
+				Id       openapi_types.UUID `json:"id"`
+				PolicyId openapi_types.UUID `json:"policyId"`
+			} `json:"policies,omitempty"`
+			Recipients *[]struct {
+				Email openapi_types.Email `json:"email"`
+				Id    openapi_types.UUID  `json:"id"`
+			} `json:"recipients,omitempty"`
+			Reports *[]struct {
+				Id         openapi_types.UUID `json:"id"`
+				ReportType string             `json:"reportType"`
+			} `json:"reports,omitempty"`
+			TimeRangeEnd   string             `json:"timeRangeEnd"`
+			TimeRangeStart string             `json:"timeRangeStart"`
+			Timezone       string             `json:"timezone"`
+			Title          string             `json:"title"`
+			Type           string             `json:"type"`
+			UpdatedAt      time.Time          `json:"updatedAt"`
+			UserId         openapi_types.UUID `json:"userId"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateScheduledReportResponse parses an HTTP response from a UpdateScheduledReportWithResponse call
+func ParseUpdateScheduledReportResponse(rsp *http.Response) (*UpdateScheduledReportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateScheduledReportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Config     map[string]interface{}           `json:"config"`
+			CreatedAt  time.Time                        `json:"createdAt"`
+			DaysOfWeek []int                            `json:"daysOfWeek"`
+			Enabled    bool                             `json:"enabled"`
+			Id         openapi_types.UUID               `json:"id"`
+			Interval   UpdateScheduledReport200Interval `json:"interval"`
+			Language   string                           `json:"language"`
+			Networks   *[]struct {
+				Id        openapi_types.UUID `json:"id"`
+				NetworkId openapi_types.UUID `json:"networkId"`
+			} `json:"networks,omitempty"`
+			OrganizationId openapi_types.UUID `json:"organizationId"`
+			Policies       *[]struct {
+				Id       openapi_types.UUID `json:"id"`
+				PolicyId openapi_types.UUID `json:"policyId"`
+			} `json:"policies,omitempty"`
+			Recipients *[]struct {
+				Email openapi_types.Email `json:"email"`
+				Id    openapi_types.UUID  `json:"id"`
+			} `json:"recipients,omitempty"`
+			Reports *[]struct {
+				Id         openapi_types.UUID `json:"id"`
+				ReportType string             `json:"reportType"`
+			} `json:"reports,omitempty"`
+			TimeRangeEnd   string             `json:"timeRangeEnd"`
+			TimeRangeStart string             `json:"timeRangeStart"`
+			Timezone       string             `json:"timezone"`
+			Title          string             `json:"title"`
+			Type           string             `json:"type"`
+			UpdatedAt      time.Time          `json:"updatedAt"`
+			UserId         openapi_types.UUID `json:"userId"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseToggleScheduledReportResponse parses an HTTP response from a ToggleScheduledReportWithResponse call
+func ParseToggleScheduledReportResponse(rsp *http.Response) (*ToggleScheduledReportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ToggleScheduledReportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Config     map[string]interface{}           `json:"config"`
+			CreatedAt  time.Time                        `json:"createdAt"`
+			DaysOfWeek []int                            `json:"daysOfWeek"`
+			Enabled    bool                             `json:"enabled"`
+			Id         openapi_types.UUID               `json:"id"`
+			Interval   ToggleScheduledReport200Interval `json:"interval"`
+			Language   string                           `json:"language"`
+			Networks   *[]struct {
+				Id        openapi_types.UUID `json:"id"`
+				NetworkId openapi_types.UUID `json:"networkId"`
+			} `json:"networks,omitempty"`
+			OrganizationId openapi_types.UUID `json:"organizationId"`
+			Policies       *[]struct {
+				Id       openapi_types.UUID `json:"id"`
+				PolicyId openapi_types.UUID `json:"policyId"`
+			} `json:"policies,omitempty"`
+			Recipients *[]struct {
+				Email openapi_types.Email `json:"email"`
+				Id    openapi_types.UUID  `json:"id"`
+			} `json:"recipients,omitempty"`
+			Reports *[]struct {
+				Id         openapi_types.UUID `json:"id"`
+				ReportType string             `json:"reportType"`
+			} `json:"reports,omitempty"`
+			TimeRangeEnd   string             `json:"timeRangeEnd"`
+			TimeRangeStart string             `json:"timeRangeStart"`
+			Timezone       string             `json:"timezone"`
+			Title          string             `json:"title"`
+			Type           string             `json:"type"`
+			UpdatedAt      time.Time          `json:"updatedAt"`
+			UserId         openapi_types.UUID `json:"userId"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
