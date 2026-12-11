@@ -23,6 +23,13 @@ const (
 	BearerAuthScopes = "bearerAuth.Scopes"
 )
 
+// Defines values for GetActiveDirectorySessionsParamsStatus.
+const (
+	Active GetActiveDirectorySessionsParamsStatus = "active"
+	All    GetActiveDirectorySessionsParamsStatus = "all"
+	Closed GetActiveDirectorySessionsParamsStatus = "closed"
+)
+
 // Defines values for GetDevicesParamsDeviceType.
 const (
 	GetDevicesParamsDeviceTypeCLOUDBOX GetDevicesParamsDeviceType = "CLOUDBOX"
@@ -114,6 +121,9 @@ type MissingCredentialsErrorBody struct {
 // BadRequestResponse defines model for BadRequest.
 type BadRequestResponse = FlashStartErrorBody
 
+// ConflictResponse defines model for Conflict.
+type ConflictResponse = FlashStartErrorBody
+
 // ForbiddenResponse defines model for Forbidden.
 type ForbiddenResponse = FlashStartErrorBody
 
@@ -126,6 +136,116 @@ type ServerErrorResponse = FlashStartErrorBody
 // UnauthorizedResponse defines model for Unauthorized.
 type UnauthorizedResponse struct {
 	union json.RawMessage
+}
+
+// DeleteActiveDirectoryParams defines parameters for DeleteActiveDirectory.
+type DeleteActiveDirectoryParams struct {
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
+// GetActiveDirectoryParams defines parameters for GetActiveDirectory.
+type GetActiveDirectoryParams struct {
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
+// CreateActiveDirectoryJSONBody defines parameters for CreateActiveDirectory.
+type CreateActiveDirectoryJSONBody struct {
+	Password string `json:"password"`
+	Username string `json:"username"`
+}
+
+// CreateActiveDirectoryParams defines parameters for CreateActiveDirectory.
+type CreateActiveDirectoryParams struct {
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
+// UpdateActiveDirectoryJSONBody defines parameters for UpdateActiveDirectory.
+type UpdateActiveDirectoryJSONBody struct {
+	Password string `json:"password"`
+	Username string `json:"username"`
+}
+
+// UpdateActiveDirectoryParams defines parameters for UpdateActiveDirectory.
+type UpdateActiveDirectoryParams struct {
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
+// GetActiveDirectoryDnsRoutesParams defines parameters for GetActiveDirectoryDnsRoutes.
+type GetActiveDirectoryDnsRoutesParams struct {
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
+// GetActiveDirectoryGroupsParams defines parameters for GetActiveDirectoryGroups.
+type GetActiveDirectoryGroupsParams struct {
+	Limit          *string             `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset         *string             `form:"offset,omitempty" json:"offset,omitempty"`
+	Query          *string             `form:"query,omitempty" json:"query,omitempty"`
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
+// GetActiveDirectoryGroupConflictsParams defines parameters for GetActiveDirectoryGroupConflicts.
+type GetActiveDirectoryGroupConflictsParams struct {
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
+// ResolveActiveDirectoryGroupConflictsJSONBody defines parameters for ResolveActiveDirectoryGroupConflicts.
+type ResolveActiveDirectoryGroupConflictsJSONBody = []openapi_types.UUID
+
+// ResolveActiveDirectoryGroupConflictsParams defines parameters for ResolveActiveDirectoryGroupConflicts.
+type ResolveActiveDirectoryGroupConflictsParams struct {
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
+// GetActiveDirectoryRulesParams defines parameters for GetActiveDirectoryRules.
+type GetActiveDirectoryRulesParams struct {
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
+// CreateActiveDirectoryGroupRuleJSONBody defines parameters for CreateActiveDirectoryGroupRule.
+type CreateActiveDirectoryGroupRuleJSONBody struct {
+	GroupId  openapi_types.UUID `json:"groupId"`
+	PolicyId openapi_types.UUID `json:"policyId"`
+}
+
+// CreateActiveDirectoryGroupRuleParams defines parameters for CreateActiveDirectoryGroupRule.
+type CreateActiveDirectoryGroupRuleParams struct {
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
+// CreateActiveDirectoryUserRuleJSONBody defines parameters for CreateActiveDirectoryUserRule.
+type CreateActiveDirectoryUserRuleJSONBody struct {
+	PolicyId openapi_types.UUID `json:"policyId"`
+	UserId   openapi_types.UUID `json:"userId"`
+}
+
+// CreateActiveDirectoryUserRuleParams defines parameters for CreateActiveDirectoryUserRule.
+type CreateActiveDirectoryUserRuleParams struct {
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
+// UpdateActiveDirectoryRuleJSONBody defines parameters for UpdateActiveDirectoryRule.
+type UpdateActiveDirectoryRuleJSONBody struct {
+	PolicyId openapi_types.UUID `json:"policyId"`
+}
+
+// GetActiveDirectorySessionsParams defines parameters for GetActiveDirectorySessions.
+type GetActiveDirectorySessionsParams struct {
+	Limit          *string                                 `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset         *string                                 `form:"offset,omitempty" json:"offset,omitempty"`
+	Query          *string                                 `form:"query,omitempty" json:"query,omitempty"`
+	Status         *GetActiveDirectorySessionsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+	OrganizationId *openapi_types.UUID                     `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+}
+
+// GetActiveDirectorySessionsParamsStatus defines parameters for GetActiveDirectorySessions.
+type GetActiveDirectorySessionsParamsStatus string
+
+// GetActiveDirectoryUsersParams defines parameters for GetActiveDirectoryUsers.
+type GetActiveDirectoryUsersParams struct {
+	Limit          *string             `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset         *string             `form:"offset,omitempty" json:"offset,omitempty"`
+	Query          *string             `form:"query,omitempty" json:"query,omitempty"`
+	OrganizationId *openapi_types.UUID `form:"organizationId,omitempty" json:"organizationId,omitempty"`
 }
 
 // GetDevicesParams defines parameters for GetDevices.
@@ -256,7 +376,12 @@ type CreateEndPointDnsRouteJSONBody_SecondaryForwardIp struct {
 
 // AssociateCloudBoxDnsRouteJSONBody defines parameters for AssociateCloudBoxDnsRoute.
 type AssociateCloudBoxDnsRouteJSONBody struct {
-	CloudboxId openapi_types.UUID `json:"cloudboxId"`
+	CloudboxIds []openapi_types.UUID `json:"cloudboxIds"`
+}
+
+// DisassociateCloudBoxDnsRouteDevicesJSONBody defines parameters for DisassociateCloudBoxDnsRouteDevices.
+type DisassociateCloudBoxDnsRouteDevicesJSONBody struct {
+	CloudboxIds []openapi_types.UUID `json:"cloudboxIds"`
 }
 
 // AssociateEndPointDnsRouteJSONBody defines parameters for AssociateEndPointDnsRoute.
@@ -388,6 +513,7 @@ type GetRulesParams struct {
 
 // CreateRuleJSONBody defines parameters for CreateRule.
 type CreateRuleJSONBody struct {
+	DeviceIds      *[]openapi_types.UUID            `json:"deviceIds,omitempty"`
 	LocalAddress   *CreateRuleJSONBody_LocalAddress `json:"localAddress,omitempty"`
 	OrganizationId openapi_types.UUID               `json:"organizationId"`
 	PolicyId       openapi_types.UUID               `json:"policyId"`
@@ -448,10 +574,33 @@ type CreateRuleJSONBody_LocalAddress struct {
 	union json.RawMessage
 }
 
-// AssociateDeviceToRuleJSONBody defines parameters for AssociateDeviceToRule.
-type AssociateDeviceToRuleJSONBody struct {
-	DeviceId openapi_types.UUID `json:"deviceId"`
+// DissociateDevicesFromRuleJSONBody defines parameters for DissociateDevicesFromRule.
+type DissociateDevicesFromRuleJSONBody struct {
+	DeviceIds []openapi_types.UUID `json:"deviceIds"`
 }
+
+// AssociateDevicesToRuleJSONBody defines parameters for AssociateDevicesToRule.
+type AssociateDevicesToRuleJSONBody struct {
+	DeviceIds []openapi_types.UUID `json:"deviceIds"`
+}
+
+// CreateActiveDirectoryJSONRequestBody defines body for CreateActiveDirectory for application/json ContentType.
+type CreateActiveDirectoryJSONRequestBody CreateActiveDirectoryJSONBody
+
+// UpdateActiveDirectoryJSONRequestBody defines body for UpdateActiveDirectory for application/json ContentType.
+type UpdateActiveDirectoryJSONRequestBody UpdateActiveDirectoryJSONBody
+
+// ResolveActiveDirectoryGroupConflictsJSONRequestBody defines body for ResolveActiveDirectoryGroupConflicts for application/json ContentType.
+type ResolveActiveDirectoryGroupConflictsJSONRequestBody = ResolveActiveDirectoryGroupConflictsJSONBody
+
+// CreateActiveDirectoryGroupRuleJSONRequestBody defines body for CreateActiveDirectoryGroupRule for application/json ContentType.
+type CreateActiveDirectoryGroupRuleJSONRequestBody CreateActiveDirectoryGroupRuleJSONBody
+
+// CreateActiveDirectoryUserRuleJSONRequestBody defines body for CreateActiveDirectoryUserRule for application/json ContentType.
+type CreateActiveDirectoryUserRuleJSONRequestBody CreateActiveDirectoryUserRuleJSONBody
+
+// UpdateActiveDirectoryRuleJSONRequestBody defines body for UpdateActiveDirectoryRule for application/json ContentType.
+type UpdateActiveDirectoryRuleJSONRequestBody UpdateActiveDirectoryRuleJSONBody
 
 // CreateDeviceJSONRequestBody defines body for CreateDevice for application/json ContentType.
 type CreateDeviceJSONRequestBody CreateDeviceJSONBody
@@ -473,6 +622,9 @@ type CreateEndPointDnsRouteJSONRequestBody CreateEndPointDnsRouteJSONBody
 
 // AssociateCloudBoxDnsRouteJSONRequestBody defines body for AssociateCloudBoxDnsRoute for application/json ContentType.
 type AssociateCloudBoxDnsRouteJSONRequestBody AssociateCloudBoxDnsRouteJSONBody
+
+// DisassociateCloudBoxDnsRouteDevicesJSONRequestBody defines body for DisassociateCloudBoxDnsRouteDevices for application/json ContentType.
+type DisassociateCloudBoxDnsRouteDevicesJSONRequestBody DisassociateCloudBoxDnsRouteDevicesJSONBody
 
 // AssociateEndPointDnsRouteJSONRequestBody defines body for AssociateEndPointDnsRoute for application/json ContentType.
 type AssociateEndPointDnsRouteJSONRequestBody AssociateEndPointDnsRouteJSONBody
@@ -501,8 +653,11 @@ type AssociateRouterNetworkPolicyJSONRequestBody AssociateRouterNetworkPolicyJSO
 // CreateRuleJSONRequestBody defines body for CreateRule for application/json ContentType.
 type CreateRuleJSONRequestBody CreateRuleJSONBody
 
-// AssociateDeviceToRuleJSONRequestBody defines body for AssociateDeviceToRule for application/json ContentType.
-type AssociateDeviceToRuleJSONRequestBody AssociateDeviceToRuleJSONBody
+// DissociateDevicesFromRuleJSONRequestBody defines body for DissociateDevicesFromRule for application/json ContentType.
+type DissociateDevicesFromRuleJSONRequestBody DissociateDevicesFromRuleJSONBody
+
+// AssociateDevicesToRuleJSONRequestBody defines body for AssociateDevicesToRule for application/json ContentType.
+type AssociateDevicesToRuleJSONRequestBody AssociateDevicesToRuleJSONBody
 
 // AsMissingCredentialsErrorBody returns the union data inside the UnauthorizedResponse as a MissingCredentialsErrorBody
 func (t UnauthorizedResponse) AsMissingCredentialsErrorBody() (MissingCredentialsErrorBody, error) {
@@ -639,6 +794,66 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 
 // The interface specification for the client above.
 type ClientInterface interface {
+	// DeleteActiveDirectory request
+	DeleteActiveDirectory(ctx context.Context, params *DeleteActiveDirectoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetActiveDirectory request
+	GetActiveDirectory(ctx context.Context, params *GetActiveDirectoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateActiveDirectoryWithBody request with any body
+	CreateActiveDirectoryWithBody(ctx context.Context, params *CreateActiveDirectoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateActiveDirectory(ctx context.Context, params *CreateActiveDirectoryParams, body CreateActiveDirectoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateActiveDirectoryWithBody request with any body
+	UpdateActiveDirectoryWithBody(ctx context.Context, params *UpdateActiveDirectoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateActiveDirectory(ctx context.Context, params *UpdateActiveDirectoryParams, body UpdateActiveDirectoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetActiveDirectoryDnsRoutes request
+	GetActiveDirectoryDnsRoutes(ctx context.Context, params *GetActiveDirectoryDnsRoutesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetActiveDirectoryGroups request
+	GetActiveDirectoryGroups(ctx context.Context, params *GetActiveDirectoryGroupsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetActiveDirectoryGroupConflicts request
+	GetActiveDirectoryGroupConflicts(ctx context.Context, params *GetActiveDirectoryGroupConflictsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResolveActiveDirectoryGroupConflictsWithBody request with any body
+	ResolveActiveDirectoryGroupConflictsWithBody(ctx context.Context, params *ResolveActiveDirectoryGroupConflictsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ResolveActiveDirectoryGroupConflicts(ctx context.Context, params *ResolveActiveDirectoryGroupConflictsParams, body ResolveActiveDirectoryGroupConflictsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetActiveDirectoryRules request
+	GetActiveDirectoryRules(ctx context.Context, params *GetActiveDirectoryRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateActiveDirectoryGroupRuleWithBody request with any body
+	CreateActiveDirectoryGroupRuleWithBody(ctx context.Context, params *CreateActiveDirectoryGroupRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateActiveDirectoryGroupRule(ctx context.Context, params *CreateActiveDirectoryGroupRuleParams, body CreateActiveDirectoryGroupRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateActiveDirectoryUserRuleWithBody request with any body
+	CreateActiveDirectoryUserRuleWithBody(ctx context.Context, params *CreateActiveDirectoryUserRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateActiveDirectoryUserRule(ctx context.Context, params *CreateActiveDirectoryUserRuleParams, body CreateActiveDirectoryUserRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteActiveDirectoryRule request
+	DeleteActiveDirectoryRule(ctx context.Context, ruleId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateActiveDirectoryRuleWithBody request with any body
+	UpdateActiveDirectoryRuleWithBody(ctx context.Context, ruleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateActiveDirectoryRule(ctx context.Context, ruleId openapi_types.UUID, body UpdateActiveDirectoryRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetActiveDirectorySessions request
+	GetActiveDirectorySessions(ctx context.Context, params *GetActiveDirectorySessionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteActiveDirectorySession request
+	DeleteActiveDirectorySession(ctx context.Context, sessionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetActiveDirectoryUsers request
+	GetActiveDirectoryUsers(ctx context.Context, params *GetActiveDirectoryUsersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetDevices request
 	GetDevices(ctx context.Context, deviceType GetDevicesParamsDeviceType, params *GetDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -701,8 +916,10 @@ type ClientInterface interface {
 
 	AssociateCloudBoxDnsRoute(ctx context.Context, dnsRouteId openapi_types.UUID, body AssociateCloudBoxDnsRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DisassociateCloudBoxDnsRoute request
-	DisassociateCloudBoxDnsRoute(ctx context.Context, dnsRouteId openapi_types.UUID, cloudboxId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// DisassociateCloudBoxDnsRouteDevicesWithBody request with any body
+	DisassociateCloudBoxDnsRouteDevicesWithBody(ctx context.Context, dnsRouteId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	DisassociateCloudBoxDnsRouteDevices(ctx context.Context, dnsRouteId openapi_types.UUID, body DisassociateCloudBoxDnsRouteDevicesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssociateEndPointDnsRouteWithBody request with any body
 	AssociateEndPointDnsRouteWithBody(ctx context.Context, dnsRouteId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -803,13 +1020,279 @@ type ClientInterface interface {
 	// DeleteRule request
 	DeleteRule(ctx context.Context, ruleId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AssociateDeviceToRuleWithBody request with any body
-	AssociateDeviceToRuleWithBody(ctx context.Context, ruleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// DissociateDevicesFromRuleWithBody request with any body
+	DissociateDevicesFromRuleWithBody(ctx context.Context, ruleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	AssociateDeviceToRule(ctx context.Context, ruleId openapi_types.UUID, body AssociateDeviceToRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DissociateDevicesFromRule(ctx context.Context, ruleId openapi_types.UUID, body DissociateDevicesFromRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DissociateDeviceFromRule request
-	DissociateDeviceFromRule(ctx context.Context, ruleId openapi_types.UUID, deviceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// AssociateDevicesToRuleWithBody request with any body
+	AssociateDevicesToRuleWithBody(ctx context.Context, ruleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	AssociateDevicesToRule(ctx context.Context, ruleId openapi_types.UUID, body AssociateDevicesToRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+}
+
+func (c *Client) DeleteActiveDirectory(ctx context.Context, params *DeleteActiveDirectoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteActiveDirectoryRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetActiveDirectory(ctx context.Context, params *GetActiveDirectoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetActiveDirectoryRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateActiveDirectoryWithBody(ctx context.Context, params *CreateActiveDirectoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateActiveDirectoryRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateActiveDirectory(ctx context.Context, params *CreateActiveDirectoryParams, body CreateActiveDirectoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateActiveDirectoryRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateActiveDirectoryWithBody(ctx context.Context, params *UpdateActiveDirectoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateActiveDirectoryRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateActiveDirectory(ctx context.Context, params *UpdateActiveDirectoryParams, body UpdateActiveDirectoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateActiveDirectoryRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetActiveDirectoryDnsRoutes(ctx context.Context, params *GetActiveDirectoryDnsRoutesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetActiveDirectoryDnsRoutesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetActiveDirectoryGroups(ctx context.Context, params *GetActiveDirectoryGroupsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetActiveDirectoryGroupsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetActiveDirectoryGroupConflicts(ctx context.Context, params *GetActiveDirectoryGroupConflictsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetActiveDirectoryGroupConflictsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ResolveActiveDirectoryGroupConflictsWithBody(ctx context.Context, params *ResolveActiveDirectoryGroupConflictsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResolveActiveDirectoryGroupConflictsRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ResolveActiveDirectoryGroupConflicts(ctx context.Context, params *ResolveActiveDirectoryGroupConflictsParams, body ResolveActiveDirectoryGroupConflictsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResolveActiveDirectoryGroupConflictsRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetActiveDirectoryRules(ctx context.Context, params *GetActiveDirectoryRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetActiveDirectoryRulesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateActiveDirectoryGroupRuleWithBody(ctx context.Context, params *CreateActiveDirectoryGroupRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateActiveDirectoryGroupRuleRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateActiveDirectoryGroupRule(ctx context.Context, params *CreateActiveDirectoryGroupRuleParams, body CreateActiveDirectoryGroupRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateActiveDirectoryGroupRuleRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateActiveDirectoryUserRuleWithBody(ctx context.Context, params *CreateActiveDirectoryUserRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateActiveDirectoryUserRuleRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateActiveDirectoryUserRule(ctx context.Context, params *CreateActiveDirectoryUserRuleParams, body CreateActiveDirectoryUserRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateActiveDirectoryUserRuleRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) DeleteActiveDirectoryRule(ctx context.Context, ruleId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteActiveDirectoryRuleRequest(c.Server, ruleId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateActiveDirectoryRuleWithBody(ctx context.Context, ruleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateActiveDirectoryRuleRequestWithBody(c.Server, ruleId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateActiveDirectoryRule(ctx context.Context, ruleId openapi_types.UUID, body UpdateActiveDirectoryRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateActiveDirectoryRuleRequest(c.Server, ruleId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetActiveDirectorySessions(ctx context.Context, params *GetActiveDirectorySessionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetActiveDirectorySessionsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) DeleteActiveDirectorySession(ctx context.Context, sessionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteActiveDirectorySessionRequest(c.Server, sessionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetActiveDirectoryUsers(ctx context.Context, params *GetActiveDirectoryUsersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetActiveDirectoryUsersRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
 }
 
 func (c *Client) GetDevices(ctx context.Context, deviceType GetDevicesParamsDeviceType, params *GetDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -1088,8 +1571,20 @@ func (c *Client) AssociateCloudBoxDnsRoute(ctx context.Context, dnsRouteId opena
 	return c.Client.Do(req)
 }
 
-func (c *Client) DisassociateCloudBoxDnsRoute(ctx context.Context, dnsRouteId openapi_types.UUID, cloudboxId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDisassociateCloudBoxDnsRouteRequest(c.Server, dnsRouteId, cloudboxId)
+func (c *Client) DisassociateCloudBoxDnsRouteDevicesWithBody(ctx context.Context, dnsRouteId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDisassociateCloudBoxDnsRouteDevicesRequestWithBody(c.Server, dnsRouteId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) DisassociateCloudBoxDnsRouteDevices(ctx context.Context, dnsRouteId openapi_types.UUID, body DisassociateCloudBoxDnsRouteDevicesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDisassociateCloudBoxDnsRouteDevicesRequest(c.Server, dnsRouteId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1532,8 +2027,8 @@ func (c *Client) DeleteRule(ctx context.Context, ruleId openapi_types.UUID, reqE
 	return c.Client.Do(req)
 }
 
-func (c *Client) AssociateDeviceToRuleWithBody(ctx context.Context, ruleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAssociateDeviceToRuleRequestWithBody(c.Server, ruleId, contentType, body)
+func (c *Client) DissociateDevicesFromRuleWithBody(ctx context.Context, ruleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDissociateDevicesFromRuleRequestWithBody(c.Server, ruleId, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1544,8 +2039,8 @@ func (c *Client) AssociateDeviceToRuleWithBody(ctx context.Context, ruleId opena
 	return c.Client.Do(req)
 }
 
-func (c *Client) AssociateDeviceToRule(ctx context.Context, ruleId openapi_types.UUID, body AssociateDeviceToRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAssociateDeviceToRuleRequest(c.Server, ruleId, body)
+func (c *Client) DissociateDevicesFromRule(ctx context.Context, ruleId openapi_types.UUID, body DissociateDevicesFromRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDissociateDevicesFromRuleRequest(c.Server, ruleId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1556,8 +2051,8 @@ func (c *Client) AssociateDeviceToRule(ctx context.Context, ruleId openapi_types
 	return c.Client.Do(req)
 }
 
-func (c *Client) DissociateDeviceFromRule(ctx context.Context, ruleId openapi_types.UUID, deviceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDissociateDeviceFromRuleRequest(c.Server, ruleId, deviceId)
+func (c *Client) AssociateDevicesToRuleWithBody(ctx context.Context, ruleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAssociateDevicesToRuleRequestWithBody(c.Server, ruleId, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1566,6 +2061,995 @@ func (c *Client) DissociateDeviceFromRule(ctx context.Context, ruleId openapi_ty
 		return nil, err
 	}
 	return c.Client.Do(req)
+}
+
+func (c *Client) AssociateDevicesToRule(ctx context.Context, ruleId openapi_types.UUID, body AssociateDevicesToRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAssociateDevicesToRuleRequest(c.Server, ruleId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// NewDeleteActiveDirectoryRequest generates requests for DeleteActiveDirectory
+func NewDeleteActiveDirectoryRequest(server string, params *DeleteActiveDirectoryParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ad")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetActiveDirectoryRequest generates requests for GetActiveDirectory
+func NewGetActiveDirectoryRequest(server string, params *GetActiveDirectoryParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ad")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateActiveDirectoryRequest calls the generic CreateActiveDirectory builder with application/json body
+func NewCreateActiveDirectoryRequest(server string, params *CreateActiveDirectoryParams, body CreateActiveDirectoryJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateActiveDirectoryRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateActiveDirectoryRequestWithBody generates requests for CreateActiveDirectory with any type of body
+func NewCreateActiveDirectoryRequestWithBody(server string, params *CreateActiveDirectoryParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ad")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUpdateActiveDirectoryRequest calls the generic UpdateActiveDirectory builder with application/json body
+func NewUpdateActiveDirectoryRequest(server string, params *UpdateActiveDirectoryParams, body UpdateActiveDirectoryJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateActiveDirectoryRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewUpdateActiveDirectoryRequestWithBody generates requests for UpdateActiveDirectory with any type of body
+func NewUpdateActiveDirectoryRequestWithBody(server string, params *UpdateActiveDirectoryParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ad")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetActiveDirectoryDnsRoutesRequest generates requests for GetActiveDirectoryDnsRoutes
+func NewGetActiveDirectoryDnsRoutesRequest(server string, params *GetActiveDirectoryDnsRoutesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ad/dns-routes")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetActiveDirectoryGroupsRequest generates requests for GetActiveDirectoryGroups
+func NewGetActiveDirectoryGroupsRequest(server string, params *GetActiveDirectoryGroupsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ad/groups")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "limit", runtime.ParamLocationQuery, *params.Limit); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "offset", runtime.ParamLocationQuery, *params.Offset); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "query", runtime.ParamLocationQuery, *params.Query); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetActiveDirectoryGroupConflictsRequest generates requests for GetActiveDirectoryGroupConflicts
+func NewGetActiveDirectoryGroupConflictsRequest(server string, params *GetActiveDirectoryGroupConflictsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ad/groups/conflicts")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewResolveActiveDirectoryGroupConflictsRequest calls the generic ResolveActiveDirectoryGroupConflicts builder with application/json body
+func NewResolveActiveDirectoryGroupConflictsRequest(server string, params *ResolveActiveDirectoryGroupConflictsParams, body ResolveActiveDirectoryGroupConflictsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewResolveActiveDirectoryGroupConflictsRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewResolveActiveDirectoryGroupConflictsRequestWithBody generates requests for ResolveActiveDirectoryGroupConflicts with any type of body
+func NewResolveActiveDirectoryGroupConflictsRequestWithBody(server string, params *ResolveActiveDirectoryGroupConflictsParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ad/groups/conflicts")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetActiveDirectoryRulesRequest generates requests for GetActiveDirectoryRules
+func NewGetActiveDirectoryRulesRequest(server string, params *GetActiveDirectoryRulesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ad/rules")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateActiveDirectoryGroupRuleRequest calls the generic CreateActiveDirectoryGroupRule builder with application/json body
+func NewCreateActiveDirectoryGroupRuleRequest(server string, params *CreateActiveDirectoryGroupRuleParams, body CreateActiveDirectoryGroupRuleJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateActiveDirectoryGroupRuleRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateActiveDirectoryGroupRuleRequestWithBody generates requests for CreateActiveDirectoryGroupRule with any type of body
+func NewCreateActiveDirectoryGroupRuleRequestWithBody(server string, params *CreateActiveDirectoryGroupRuleParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ad/rules/group")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCreateActiveDirectoryUserRuleRequest calls the generic CreateActiveDirectoryUserRule builder with application/json body
+func NewCreateActiveDirectoryUserRuleRequest(server string, params *CreateActiveDirectoryUserRuleParams, body CreateActiveDirectoryUserRuleJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateActiveDirectoryUserRuleRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateActiveDirectoryUserRuleRequestWithBody generates requests for CreateActiveDirectoryUserRule with any type of body
+func NewCreateActiveDirectoryUserRuleRequestWithBody(server string, params *CreateActiveDirectoryUserRuleParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ad/rules/user")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteActiveDirectoryRuleRequest generates requests for DeleteActiveDirectoryRule
+func NewDeleteActiveDirectoryRuleRequest(server string, ruleId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "ruleId", runtime.ParamLocationPath, ruleId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ad/rules/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateActiveDirectoryRuleRequest calls the generic UpdateActiveDirectoryRule builder with application/json body
+func NewUpdateActiveDirectoryRuleRequest(server string, ruleId openapi_types.UUID, body UpdateActiveDirectoryRuleJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateActiveDirectoryRuleRequestWithBody(server, ruleId, "application/json", bodyReader)
+}
+
+// NewUpdateActiveDirectoryRuleRequestWithBody generates requests for UpdateActiveDirectoryRule with any type of body
+func NewUpdateActiveDirectoryRuleRequestWithBody(server string, ruleId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "ruleId", runtime.ParamLocationPath, ruleId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ad/rules/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PATCH", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetActiveDirectorySessionsRequest generates requests for GetActiveDirectorySessions
+func NewGetActiveDirectorySessionsRequest(server string, params *GetActiveDirectorySessionsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ad/sessions")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "limit", runtime.ParamLocationQuery, *params.Limit); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "offset", runtime.ParamLocationQuery, *params.Offset); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "query", runtime.ParamLocationQuery, *params.Query); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "status", runtime.ParamLocationQuery, *params.Status); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeleteActiveDirectorySessionRequest generates requests for DeleteActiveDirectorySession
+func NewDeleteActiveDirectorySessionRequest(server string, sessionId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "sessionId", runtime.ParamLocationPath, sessionId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ad/sessions/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetActiveDirectoryUsersRequest generates requests for GetActiveDirectoryUsers
+func NewGetActiveDirectoryUsersRequest(server string, params *GetActiveDirectoryUsersParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ad/users")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "limit", runtime.ParamLocationQuery, *params.Limit); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "offset", runtime.ParamLocationQuery, *params.Offset); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "query", runtime.ParamLocationQuery, *params.Query); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "organizationId", runtime.ParamLocationQuery, *params.OrganizationId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
 }
 
 // NewGetDevicesRequest generates requests for GetDevices
@@ -2283,8 +3767,19 @@ func NewAssociateCloudBoxDnsRouteRequestWithBody(server string, dnsRouteId opena
 	return req, nil
 }
 
-// NewDisassociateCloudBoxDnsRouteRequest generates requests for DisassociateCloudBoxDnsRoute
-func NewDisassociateCloudBoxDnsRouteRequest(server string, dnsRouteId openapi_types.UUID, cloudboxId openapi_types.UUID) (*http.Request, error) {
+// NewDisassociateCloudBoxDnsRouteDevicesRequest calls the generic DisassociateCloudBoxDnsRouteDevices builder with application/json body
+func NewDisassociateCloudBoxDnsRouteDevicesRequest(server string, dnsRouteId openapi_types.UUID, body DisassociateCloudBoxDnsRouteDevicesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDisassociateCloudBoxDnsRouteDevicesRequestWithBody(server, dnsRouteId, "application/json", bodyReader)
+}
+
+// NewDisassociateCloudBoxDnsRouteDevicesRequestWithBody generates requests for DisassociateCloudBoxDnsRouteDevices with any type of body
+func NewDisassociateCloudBoxDnsRouteDevicesRequestWithBody(server string, dnsRouteId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -2294,19 +3789,12 @@ func NewDisassociateCloudBoxDnsRouteRequest(server string, dnsRouteId openapi_ty
 		return nil, err
 	}
 
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "cloudboxId", runtime.ParamLocationPath, cloudboxId)
-	if err != nil {
-		return nil, err
-	}
-
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v1/dns-routes/%s/cloudbox/%s", pathParam0, pathParam1)
+	operationPath := fmt.Sprintf("/v1/dns-routes/%s/cloudboxes", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -2316,10 +3804,12 @@ func NewDisassociateCloudBoxDnsRouteRequest(server string, dnsRouteId openapi_ty
 		return nil, err
 	}
 
-	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	req, err := http.NewRequest("DELETE", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -3550,19 +5040,66 @@ func NewDeleteRuleRequest(server string, ruleId openapi_types.UUID) (*http.Reque
 	return req, nil
 }
 
-// NewAssociateDeviceToRuleRequest calls the generic AssociateDeviceToRule builder with application/json body
-func NewAssociateDeviceToRuleRequest(server string, ruleId openapi_types.UUID, body AssociateDeviceToRuleJSONRequestBody) (*http.Request, error) {
+// NewDissociateDevicesFromRuleRequest calls the generic DissociateDevicesFromRule builder with application/json body
+func NewDissociateDevicesFromRuleRequest(server string, ruleId openapi_types.UUID, body DissociateDevicesFromRuleJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewAssociateDeviceToRuleRequestWithBody(server, ruleId, "application/json", bodyReader)
+	return NewDissociateDevicesFromRuleRequestWithBody(server, ruleId, "application/json", bodyReader)
 }
 
-// NewAssociateDeviceToRuleRequestWithBody generates requests for AssociateDeviceToRule with any type of body
-func NewAssociateDeviceToRuleRequestWithBody(server string, ruleId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+// NewDissociateDevicesFromRuleRequestWithBody generates requests for DissociateDevicesFromRule with any type of body
+func NewDissociateDevicesFromRuleRequestWithBody(server string, ruleId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "ruleId", runtime.ParamLocationPath, ruleId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/rules/%s/devices", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAssociateDevicesToRuleRequest calls the generic AssociateDevicesToRule builder with application/json body
+func NewAssociateDevicesToRuleRequest(server string, ruleId openapi_types.UUID, body AssociateDevicesToRuleJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAssociateDevicesToRuleRequestWithBody(server, ruleId, "application/json", bodyReader)
+}
+
+// NewAssociateDevicesToRuleRequestWithBody generates requests for AssociateDevicesToRule with any type of body
+func NewAssociateDevicesToRuleRequestWithBody(server string, ruleId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -3593,47 +5130,6 @@ func NewAssociateDeviceToRuleRequestWithBody(server string, ruleId openapi_types
 	}
 
 	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDissociateDeviceFromRuleRequest generates requests for DissociateDeviceFromRule
-func NewDissociateDeviceFromRuleRequest(server string, ruleId openapi_types.UUID, deviceId openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "ruleId", runtime.ParamLocationPath, ruleId)
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "deviceId", runtime.ParamLocationPath, deviceId)
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/rules/%s/devices/%s", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
 
 	return req, nil
 }
@@ -3681,6 +5177,66 @@ func WithBaseURL(baseURL string) ClientOption {
 
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
+	// DeleteActiveDirectoryWithResponse request
+	DeleteActiveDirectoryWithResponse(ctx context.Context, params *DeleteActiveDirectoryParams, reqEditors ...RequestEditorFn) (*DeleteActiveDirectoryResponse, error)
+
+	// GetActiveDirectoryWithResponse request
+	GetActiveDirectoryWithResponse(ctx context.Context, params *GetActiveDirectoryParams, reqEditors ...RequestEditorFn) (*GetActiveDirectoryResponse, error)
+
+	// CreateActiveDirectoryWithBodyWithResponse request with any body
+	CreateActiveDirectoryWithBodyWithResponse(ctx context.Context, params *CreateActiveDirectoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateActiveDirectoryResponse, error)
+
+	CreateActiveDirectoryWithResponse(ctx context.Context, params *CreateActiveDirectoryParams, body CreateActiveDirectoryJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateActiveDirectoryResponse, error)
+
+	// UpdateActiveDirectoryWithBodyWithResponse request with any body
+	UpdateActiveDirectoryWithBodyWithResponse(ctx context.Context, params *UpdateActiveDirectoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateActiveDirectoryResponse, error)
+
+	UpdateActiveDirectoryWithResponse(ctx context.Context, params *UpdateActiveDirectoryParams, body UpdateActiveDirectoryJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateActiveDirectoryResponse, error)
+
+	// GetActiveDirectoryDnsRoutesWithResponse request
+	GetActiveDirectoryDnsRoutesWithResponse(ctx context.Context, params *GetActiveDirectoryDnsRoutesParams, reqEditors ...RequestEditorFn) (*GetActiveDirectoryDnsRoutesResponse, error)
+
+	// GetActiveDirectoryGroupsWithResponse request
+	GetActiveDirectoryGroupsWithResponse(ctx context.Context, params *GetActiveDirectoryGroupsParams, reqEditors ...RequestEditorFn) (*GetActiveDirectoryGroupsResponse, error)
+
+	// GetActiveDirectoryGroupConflictsWithResponse request
+	GetActiveDirectoryGroupConflictsWithResponse(ctx context.Context, params *GetActiveDirectoryGroupConflictsParams, reqEditors ...RequestEditorFn) (*GetActiveDirectoryGroupConflictsResponse, error)
+
+	// ResolveActiveDirectoryGroupConflictsWithBodyWithResponse request with any body
+	ResolveActiveDirectoryGroupConflictsWithBodyWithResponse(ctx context.Context, params *ResolveActiveDirectoryGroupConflictsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ResolveActiveDirectoryGroupConflictsResponse, error)
+
+	ResolveActiveDirectoryGroupConflictsWithResponse(ctx context.Context, params *ResolveActiveDirectoryGroupConflictsParams, body ResolveActiveDirectoryGroupConflictsJSONRequestBody, reqEditors ...RequestEditorFn) (*ResolveActiveDirectoryGroupConflictsResponse, error)
+
+	// GetActiveDirectoryRulesWithResponse request
+	GetActiveDirectoryRulesWithResponse(ctx context.Context, params *GetActiveDirectoryRulesParams, reqEditors ...RequestEditorFn) (*GetActiveDirectoryRulesResponse, error)
+
+	// CreateActiveDirectoryGroupRuleWithBodyWithResponse request with any body
+	CreateActiveDirectoryGroupRuleWithBodyWithResponse(ctx context.Context, params *CreateActiveDirectoryGroupRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateActiveDirectoryGroupRuleResponse, error)
+
+	CreateActiveDirectoryGroupRuleWithResponse(ctx context.Context, params *CreateActiveDirectoryGroupRuleParams, body CreateActiveDirectoryGroupRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateActiveDirectoryGroupRuleResponse, error)
+
+	// CreateActiveDirectoryUserRuleWithBodyWithResponse request with any body
+	CreateActiveDirectoryUserRuleWithBodyWithResponse(ctx context.Context, params *CreateActiveDirectoryUserRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateActiveDirectoryUserRuleResponse, error)
+
+	CreateActiveDirectoryUserRuleWithResponse(ctx context.Context, params *CreateActiveDirectoryUserRuleParams, body CreateActiveDirectoryUserRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateActiveDirectoryUserRuleResponse, error)
+
+	// DeleteActiveDirectoryRuleWithResponse request
+	DeleteActiveDirectoryRuleWithResponse(ctx context.Context, ruleId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteActiveDirectoryRuleResponse, error)
+
+	// UpdateActiveDirectoryRuleWithBodyWithResponse request with any body
+	UpdateActiveDirectoryRuleWithBodyWithResponse(ctx context.Context, ruleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateActiveDirectoryRuleResponse, error)
+
+	UpdateActiveDirectoryRuleWithResponse(ctx context.Context, ruleId openapi_types.UUID, body UpdateActiveDirectoryRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateActiveDirectoryRuleResponse, error)
+
+	// GetActiveDirectorySessionsWithResponse request
+	GetActiveDirectorySessionsWithResponse(ctx context.Context, params *GetActiveDirectorySessionsParams, reqEditors ...RequestEditorFn) (*GetActiveDirectorySessionsResponse, error)
+
+	// DeleteActiveDirectorySessionWithResponse request
+	DeleteActiveDirectorySessionWithResponse(ctx context.Context, sessionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteActiveDirectorySessionResponse, error)
+
+	// GetActiveDirectoryUsersWithResponse request
+	GetActiveDirectoryUsersWithResponse(ctx context.Context, params *GetActiveDirectoryUsersParams, reqEditors ...RequestEditorFn) (*GetActiveDirectoryUsersResponse, error)
+
 	// GetDevicesWithResponse request
 	GetDevicesWithResponse(ctx context.Context, deviceType GetDevicesParamsDeviceType, params *GetDevicesParams, reqEditors ...RequestEditorFn) (*GetDevicesResponse, error)
 
@@ -3743,8 +5299,10 @@ type ClientWithResponsesInterface interface {
 
 	AssociateCloudBoxDnsRouteWithResponse(ctx context.Context, dnsRouteId openapi_types.UUID, body AssociateCloudBoxDnsRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*AssociateCloudBoxDnsRouteResponse, error)
 
-	// DisassociateCloudBoxDnsRouteWithResponse request
-	DisassociateCloudBoxDnsRouteWithResponse(ctx context.Context, dnsRouteId openapi_types.UUID, cloudboxId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DisassociateCloudBoxDnsRouteResponse, error)
+	// DisassociateCloudBoxDnsRouteDevicesWithBodyWithResponse request with any body
+	DisassociateCloudBoxDnsRouteDevicesWithBodyWithResponse(ctx context.Context, dnsRouteId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DisassociateCloudBoxDnsRouteDevicesResponse, error)
+
+	DisassociateCloudBoxDnsRouteDevicesWithResponse(ctx context.Context, dnsRouteId openapi_types.UUID, body DisassociateCloudBoxDnsRouteDevicesJSONRequestBody, reqEditors ...RequestEditorFn) (*DisassociateCloudBoxDnsRouteDevicesResponse, error)
 
 	// AssociateEndPointDnsRouteWithBodyWithResponse request with any body
 	AssociateEndPointDnsRouteWithBodyWithResponse(ctx context.Context, dnsRouteId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssociateEndPointDnsRouteResponse, error)
@@ -3845,13 +5403,610 @@ type ClientWithResponsesInterface interface {
 	// DeleteRuleWithResponse request
 	DeleteRuleWithResponse(ctx context.Context, ruleId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteRuleResponse, error)
 
-	// AssociateDeviceToRuleWithBodyWithResponse request with any body
-	AssociateDeviceToRuleWithBodyWithResponse(ctx context.Context, ruleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssociateDeviceToRuleResponse, error)
+	// DissociateDevicesFromRuleWithBodyWithResponse request with any body
+	DissociateDevicesFromRuleWithBodyWithResponse(ctx context.Context, ruleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DissociateDevicesFromRuleResponse, error)
 
-	AssociateDeviceToRuleWithResponse(ctx context.Context, ruleId openapi_types.UUID, body AssociateDeviceToRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*AssociateDeviceToRuleResponse, error)
+	DissociateDevicesFromRuleWithResponse(ctx context.Context, ruleId openapi_types.UUID, body DissociateDevicesFromRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*DissociateDevicesFromRuleResponse, error)
 
-	// DissociateDeviceFromRuleWithResponse request
-	DissociateDeviceFromRuleWithResponse(ctx context.Context, ruleId openapi_types.UUID, deviceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DissociateDeviceFromRuleResponse, error)
+	// AssociateDevicesToRuleWithBodyWithResponse request with any body
+	AssociateDevicesToRuleWithBodyWithResponse(ctx context.Context, ruleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssociateDevicesToRuleResponse, error)
+
+	AssociateDevicesToRuleWithResponse(ctx context.Context, ruleId openapi_types.UUID, body AssociateDevicesToRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*AssociateDevicesToRuleResponse, error)
+}
+
+type DeleteActiveDirectoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON401      *UnauthorizedResponse
+	JSON403      *ForbiddenResponse
+	JSON404      *NotFoundResponse
+	JSON500      *ServerErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteActiveDirectoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteActiveDirectoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetActiveDirectoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		LastSyncAt *time.Time `json:"lastSyncAt"`
+		Password   string     `json:"password"`
+		Username   string     `json:"username"`
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON500 *ServerErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r GetActiveDirectoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetActiveDirectoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CreateActiveDirectoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *struct {
+		LastSyncAt *time.Time `json:"lastSyncAt"`
+		Password   string     `json:"password"`
+		Username   string     `json:"username"`
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON409 *ConflictResponse
+	JSON422 *BadRequestResponse
+	JSON500 *ServerErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateActiveDirectoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateActiveDirectoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type UpdateActiveDirectoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		LastSyncAt *time.Time `json:"lastSyncAt"`
+		Password   string     `json:"password"`
+		Username   string     `json:"username"`
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON422 *BadRequestResponse
+	JSON500 *ServerErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateActiveDirectoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateActiveDirectoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetActiveDirectoryDnsRoutesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *[]struct {
+		DeviceIds         []openapi_types.UUID                 `json:"deviceIds"`
+		Domain            string                               `json:"domain"`
+		EndPointPolicyIds []openapi_types.UUID                 `json:"endPointPolicyIds"`
+		Id                openapi_types.UUID                   `json:"id"`
+		OrganizationId    openapi_types.UUID                   `json:"organizationId"`
+		PrimaryIp         string                               `json:"primaryIp"`
+		SecondaryIp       *string                              `json:"secondaryIp,omitempty"`
+		Source            GetActiveDirectoryDnsRoutes200Source `json:"source"`
+		Target            GetActiveDirectoryDnsRoutes200Target `json:"target"`
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON500 *ServerErrorResponse
+}
+type GetActiveDirectoryDnsRoutes200Source string
+type GetActiveDirectoryDnsRoutes200Target string
+
+// Status returns HTTPResponse.Status
+func (r GetActiveDirectoryDnsRoutesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetActiveDirectoryDnsRoutesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetActiveDirectoryGroupsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		Data []struct {
+			GroupName string             `json:"groupName"`
+			Id        openapi_types.UUID `json:"id"`
+		} `json:"data"`
+		Links struct {
+			First string  `json:"first"`
+			Last  string  `json:"last"`
+			Next  *string `json:"next,omitempty"`
+			Prev  *string `json:"prev,omitempty"`
+			Self  string  `json:"self"`
+		} `json:"links"`
+		Total int `json:"total"`
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON422 *BadRequestResponse
+	JSON500 *ServerErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r GetActiveDirectoryGroupsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetActiveDirectoryGroupsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetActiveDirectoryGroupConflictsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *[]struct {
+		ConflictingUsers []struct {
+			Id       openapi_types.UUID `json:"id"`
+			Name     string             `json:"name"`
+			Surname  string             `json:"surname"`
+			Username string             `json:"username"`
+		} `json:"conflictingUsers"`
+		Id     openapi_types.UUID `json:"id"`
+		Name   string             `json:"name"`
+		Policy string             `json:"policy"`
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON500 *ServerErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r GetActiveDirectoryGroupConflictsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetActiveDirectoryGroupConflictsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ResolveActiveDirectoryGroupConflictsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON401      *UnauthorizedResponse
+	JSON403      *ForbiddenResponse
+	JSON404      *NotFoundResponse
+	JSON422      *BadRequestResponse
+	JSON500      *ServerErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r ResolveActiveDirectoryGroupConflictsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ResolveActiveDirectoryGroupConflictsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetActiveDirectoryRulesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *[]GetActiveDirectoryRules_200_Item
+	JSON401      *UnauthorizedResponse
+	JSON403      *ForbiddenResponse
+	JSON404      *NotFoundResponse
+	JSON500      *ServerErrorResponse
+}
+type GetActiveDirectoryRules2000 struct {
+	AssigneeId openapi_types.UUID              `json:"assigneeId"`
+	Id         openapi_types.UUID              `json:"id"`
+	Name       string                          `json:"name"`
+	Policy     string                          `json:"policy"`
+	Surname    string                          `json:"surname"`
+	Type       GetActiveDirectoryRules2000Type `json:"type"`
+	Username   string                          `json:"username"`
+}
+type GetActiveDirectoryRules2000Type string
+type GetActiveDirectoryRules2001 struct {
+	AssigneeId openapi_types.UUID              `json:"assigneeId"`
+	Id         openapi_types.UUID              `json:"id"`
+	Name       string                          `json:"name"`
+	Policy     string                          `json:"policy"`
+	Type       GetActiveDirectoryRules2001Type `json:"type"`
+}
+type GetActiveDirectoryRules2001Type string
+type GetActiveDirectoryRules_200_Item struct {
+	union json.RawMessage
+}
+
+// Status returns HTTPResponse.Status
+func (r GetActiveDirectoryRulesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetActiveDirectoryRulesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CreateActiveDirectoryGroupRuleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *struct {
+		union json.RawMessage
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON422 *BadRequestResponse
+	JSON500 *ServerErrorResponse
+}
+type CreateActiveDirectoryGroupRule2010 struct {
+	AssigneeId openapi_types.UUID                     `json:"assigneeId"`
+	Id         openapi_types.UUID                     `json:"id"`
+	Name       string                                 `json:"name"`
+	Policy     string                                 `json:"policy"`
+	Surname    string                                 `json:"surname"`
+	Type       CreateActiveDirectoryGroupRule2010Type `json:"type"`
+	Username   string                                 `json:"username"`
+}
+type CreateActiveDirectoryGroupRule2010Type string
+type CreateActiveDirectoryGroupRule2011 struct {
+	AssigneeId openapi_types.UUID                     `json:"assigneeId"`
+	Id         openapi_types.UUID                     `json:"id"`
+	Name       string                                 `json:"name"`
+	Policy     string                                 `json:"policy"`
+	Type       CreateActiveDirectoryGroupRule2011Type `json:"type"`
+}
+type CreateActiveDirectoryGroupRule2011Type string
+
+// Status returns HTTPResponse.Status
+func (r CreateActiveDirectoryGroupRuleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateActiveDirectoryGroupRuleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CreateActiveDirectoryUserRuleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *struct {
+		union json.RawMessage
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON422 *BadRequestResponse
+	JSON500 *ServerErrorResponse
+}
+type CreateActiveDirectoryUserRule2010 struct {
+	AssigneeId openapi_types.UUID                    `json:"assigneeId"`
+	Id         openapi_types.UUID                    `json:"id"`
+	Name       string                                `json:"name"`
+	Policy     string                                `json:"policy"`
+	Surname    string                                `json:"surname"`
+	Type       CreateActiveDirectoryUserRule2010Type `json:"type"`
+	Username   string                                `json:"username"`
+}
+type CreateActiveDirectoryUserRule2010Type string
+type CreateActiveDirectoryUserRule2011 struct {
+	AssigneeId openapi_types.UUID                    `json:"assigneeId"`
+	Id         openapi_types.UUID                    `json:"id"`
+	Name       string                                `json:"name"`
+	Policy     string                                `json:"policy"`
+	Type       CreateActiveDirectoryUserRule2011Type `json:"type"`
+}
+type CreateActiveDirectoryUserRule2011Type string
+
+// Status returns HTTPResponse.Status
+func (r CreateActiveDirectoryUserRuleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateActiveDirectoryUserRuleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type DeleteActiveDirectoryRuleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON401      *UnauthorizedResponse
+	JSON403      *ForbiddenResponse
+	JSON404      *NotFoundResponse
+	JSON422      *BadRequestResponse
+	JSON500      *ServerErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteActiveDirectoryRuleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteActiveDirectoryRuleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type UpdateActiveDirectoryRuleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		union json.RawMessage
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON422 *BadRequestResponse
+	JSON500 *ServerErrorResponse
+}
+type UpdateActiveDirectoryRule2000 struct {
+	AssigneeId openapi_types.UUID                `json:"assigneeId"`
+	Id         openapi_types.UUID                `json:"id"`
+	Name       string                            `json:"name"`
+	Policy     string                            `json:"policy"`
+	Surname    string                            `json:"surname"`
+	Type       UpdateActiveDirectoryRule2000Type `json:"type"`
+	Username   string                            `json:"username"`
+}
+type UpdateActiveDirectoryRule2000Type string
+type UpdateActiveDirectoryRule2001 struct {
+	AssigneeId openapi_types.UUID                `json:"assigneeId"`
+	Id         openapi_types.UUID                `json:"id"`
+	Name       string                            `json:"name"`
+	Policy     string                            `json:"policy"`
+	Type       UpdateActiveDirectoryRule2001Type `json:"type"`
+}
+type UpdateActiveDirectoryRule2001Type string
+
+// Status returns HTTPResponse.Status
+func (r UpdateActiveDirectoryRuleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateActiveDirectoryRuleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetActiveDirectorySessionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		Data []struct {
+			ClosedAt     *time.Time                              `json:"closedAt"`
+			Id           openapi_types.UUID                      `json:"id"`
+			LocalAddress string                                  `json:"localAddress"`
+			LoginAt      time.Time                               `json:"loginAt"`
+			Policy       string                                  `json:"policy"`
+			Status       GetActiveDirectorySessions200DataStatus `json:"status"`
+			User         struct {
+				Id       openapi_types.UUID `json:"id"`
+				Name     string             `json:"name"`
+				Surname  string             `json:"surname"`
+				Username string             `json:"username"`
+			} `json:"user"`
+		} `json:"data"`
+		Links struct {
+			First string  `json:"first"`
+			Last  string  `json:"last"`
+			Next  *string `json:"next,omitempty"`
+			Prev  *string `json:"prev,omitempty"`
+			Self  string  `json:"self"`
+		} `json:"links"`
+		Total int `json:"total"`
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON422 *BadRequestResponse
+	JSON500 *ServerErrorResponse
+}
+type GetActiveDirectorySessions200DataStatus string
+
+// Status returns HTTPResponse.Status
+func (r GetActiveDirectorySessionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetActiveDirectorySessionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type DeleteActiveDirectorySessionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON401      *UnauthorizedResponse
+	JSON403      *ForbiddenResponse
+	JSON404      *NotFoundResponse
+	JSON422      *BadRequestResponse
+	JSON500      *ServerErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteActiveDirectorySessionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteActiveDirectorySessionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetActiveDirectoryUsersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *struct {
+		Data []struct {
+			Groups []struct {
+				GroupName string             `json:"groupName"`
+				Id        openapi_types.UUID `json:"id"`
+			} `json:"groups"`
+			Id       openapi_types.UUID `json:"id"`
+			Name     string             `json:"name"`
+			Surname  string             `json:"surname"`
+			Username string             `json:"username"`
+		} `json:"data"`
+		Links struct {
+			First string  `json:"first"`
+			Last  string  `json:"last"`
+			Next  *string `json:"next,omitempty"`
+			Prev  *string `json:"prev,omitempty"`
+			Self  string  `json:"self"`
+		} `json:"links"`
+		Total int `json:"total"`
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON422 *BadRequestResponse
+	JSON500 *ServerErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r GetActiveDirectoryUsersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetActiveDirectoryUsersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
 }
 
 type GetDevicesResponse struct {
@@ -4660,17 +6815,17 @@ func (r AssociateCloudBoxDnsRouteResponse) StatusCode() int {
 	return 0
 }
 
-type DisassociateCloudBoxDnsRouteResponse struct {
+type DisassociateCloudBoxDnsRouteDevicesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *struct {
-		DeviceIds          []openapi_types.UUID                  `json:"deviceIds"`
-		Domain             string                                `json:"domain"`
-		Id                 openapi_types.UUID                    `json:"id"`
-		OrganizationId     openapi_types.UUID                    `json:"organizationId"`
-		PrimaryForwardIp   string                                `json:"primaryForwardIp"`
-		SecondaryForwardIp *string                               `json:"secondaryForwardIp,omitempty"`
-		Target             DisassociateCloudBoxDnsRoute200Target `json:"target"`
+		DeviceIds          []openapi_types.UUID                         `json:"deviceIds"`
+		Domain             string                                       `json:"domain"`
+		Id                 openapi_types.UUID                           `json:"id"`
+		OrganizationId     openapi_types.UUID                           `json:"organizationId"`
+		PrimaryForwardIp   string                                       `json:"primaryForwardIp"`
+		SecondaryForwardIp *string                                      `json:"secondaryForwardIp,omitempty"`
+		Target             DisassociateCloudBoxDnsRouteDevices200Target `json:"target"`
 	}
 	JSON401 *UnauthorizedResponse
 	JSON403 *ForbiddenResponse
@@ -4678,10 +6833,10 @@ type DisassociateCloudBoxDnsRouteResponse struct {
 	JSON422 *BadRequestResponse
 	JSON500 *ServerErrorResponse
 }
-type DisassociateCloudBoxDnsRoute200Target string
+type DisassociateCloudBoxDnsRouteDevices200Target string
 
 // Status returns HTTPResponse.Status
-func (r DisassociateCloudBoxDnsRouteResponse) Status() string {
+func (r DisassociateCloudBoxDnsRouteDevicesResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -4689,7 +6844,7 @@ func (r DisassociateCloudBoxDnsRouteResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r DisassociateCloudBoxDnsRouteResponse) StatusCode() int {
+func (r DisassociateCloudBoxDnsRouteDevicesResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -5311,7 +7466,6 @@ type GetRouters200NetworksPrimaryNetwork1 struct {
 	Ddns struct {
 		Domain   string              `json:"domain"`
 		Id       *openapi_types.UUID `json:"id,omitempty"`
-		LastSync *time.Time          `json:"lastSync,omitempty"`
 		Password *string             `json:"password,omitempty"`
 		Username string              `json:"username"`
 	} `json:"ddns"`
@@ -5337,7 +7491,6 @@ type GetRouters200NetworksSecondaryNetworks1 struct {
 	Ddns struct {
 		Domain   string              `json:"domain"`
 		Id       *openapi_types.UUID `json:"id,omitempty"`
-		LastSync *time.Time          `json:"lastSync,omitempty"`
 		Password *string             `json:"password,omitempty"`
 		Username string              `json:"username"`
 	} `json:"ddns"`
@@ -5400,7 +7553,6 @@ type CreateRouter201NetworksPrimaryNetwork1 struct {
 	Ddns struct {
 		Domain   string              `json:"domain"`
 		Id       *openapi_types.UUID `json:"id,omitempty"`
-		LastSync *time.Time          `json:"lastSync,omitempty"`
 		Password *string             `json:"password,omitempty"`
 		Username string              `json:"username"`
 	} `json:"ddns"`
@@ -5426,7 +7578,6 @@ type CreateRouter201NetworksSecondaryNetworks1 struct {
 	Ddns struct {
 		Domain   string              `json:"domain"`
 		Id       *openapi_types.UUID `json:"id,omitempty"`
-		LastSync *time.Time          `json:"lastSync,omitempty"`
 		Password *string             `json:"password,omitempty"`
 		Username string              `json:"username"`
 	} `json:"ddns"`
@@ -5489,7 +7640,6 @@ type DeleteRouter200NetworksPrimaryNetwork1 struct {
 	Ddns struct {
 		Domain   string              `json:"domain"`
 		Id       *openapi_types.UUID `json:"id,omitempty"`
-		LastSync *time.Time          `json:"lastSync,omitempty"`
 		Password *string             `json:"password,omitempty"`
 		Username string              `json:"username"`
 	} `json:"ddns"`
@@ -5515,7 +7665,6 @@ type DeleteRouter200NetworksSecondaryNetworks1 struct {
 	Ddns struct {
 		Domain   string              `json:"domain"`
 		Id       *openapi_types.UUID `json:"id,omitempty"`
-		LastSync *time.Time          `json:"lastSync,omitempty"`
 		Password *string             `json:"password,omitempty"`
 		Username string              `json:"username"`
 	} `json:"ddns"`
@@ -5578,7 +7727,6 @@ type GetRouter200NetworksPrimaryNetwork1 struct {
 	Ddns struct {
 		Domain   string              `json:"domain"`
 		Id       *openapi_types.UUID `json:"id,omitempty"`
-		LastSync *time.Time          `json:"lastSync,omitempty"`
 		Password *string             `json:"password,omitempty"`
 		Username string              `json:"username"`
 	} `json:"ddns"`
@@ -5604,7 +7752,6 @@ type GetRouter200NetworksSecondaryNetworks1 struct {
 	Ddns struct {
 		Domain   string              `json:"domain"`
 		Id       *openapi_types.UUID `json:"id,omitempty"`
-		LastSync *time.Time          `json:"lastSync,omitempty"`
 		Password *string             `json:"password,omitempty"`
 		Username string              `json:"username"`
 	} `json:"ddns"`
@@ -5667,7 +7814,6 @@ type UpdateRouter200NetworksPrimaryNetwork1 struct {
 	Ddns struct {
 		Domain   string              `json:"domain"`
 		Id       *openapi_types.UUID `json:"id,omitempty"`
-		LastSync *time.Time          `json:"lastSync,omitempty"`
 		Password *string             `json:"password,omitempty"`
 		Username string              `json:"username"`
 	} `json:"ddns"`
@@ -5693,7 +7839,6 @@ type UpdateRouter200NetworksSecondaryNetworks1 struct {
 	Ddns struct {
 		Domain   string              `json:"domain"`
 		Id       *openapi_types.UUID `json:"id,omitempty"`
-		LastSync *time.Time          `json:"lastSync,omitempty"`
 		Password *string             `json:"password,omitempty"`
 		Username string              `json:"username"`
 	} `json:"ddns"`
@@ -5797,7 +7942,6 @@ type GetRouterNetworks2001 struct {
 	Ddns struct {
 		Domain   string              `json:"domain"`
 		Id       *openapi_types.UUID `json:"id,omitempty"`
-		LastSync *time.Time          `json:"lastSync,omitempty"`
 		Password *string             `json:"password,omitempty"`
 		Username string              `json:"username"`
 	} `json:"ddns"`
@@ -5852,7 +7996,6 @@ type UpdateDynamicInternalRouterNetwork2001 struct {
 	Ddns struct {
 		Domain   string              `json:"domain"`
 		Id       *openapi_types.UUID `json:"id,omitempty"`
-		LastSync *time.Time          `json:"lastSync,omitempty"`
 		Password *string             `json:"password,omitempty"`
 		Username string              `json:"username"`
 	} `json:"ddns"`
@@ -5904,7 +8047,6 @@ type UpdateEncryptedRouterNetwork2001 struct {
 	Ddns struct {
 		Domain   string              `json:"domain"`
 		Id       *openapi_types.UUID `json:"id,omitempty"`
-		LastSync *time.Time          `json:"lastSync,omitempty"`
 		Password *string             `json:"password,omitempty"`
 		Username string              `json:"username"`
 	} `json:"ddns"`
@@ -6271,82 +8413,14 @@ func (r DeleteRuleResponse) StatusCode() int {
 	return 0
 }
 
-type AssociateDeviceToRuleResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	JSON201      *struct {
-		DeviceIds      []openapi_types.UUID                   `json:"deviceIds"`
-		Id             openapi_types.UUID                     `json:"id"`
-		LocalAddress   AssociateDeviceToRule_201_LocalAddress `json:"localAddress"`
-		OrganizationId openapi_types.UUID                     `json:"organizationId"`
-		Policy         struct {
-			Id             openapi_types.UUID `json:"id"`
-			IsLimited      bool               `json:"isLimited"`
-			IsShared       bool               `json:"isShared"`
-			Name           string             `json:"name"`
-			OrganizationId openapi_types.UUID `json:"organizationId"`
-		} `json:"policy"`
-	}
-	JSON401 *UnauthorizedResponse
-	JSON403 *ForbiddenResponse
-	JSON404 *NotFoundResponse
-	JSON422 *BadRequestResponse
-	JSON500 *ServerErrorResponse
-}
-type AssociateDeviceToRule201LocalAddress0 struct {
-	Ip   AssociateDeviceToRule_201_LocalAddress_0_Ip `json:"ip"`
-	Type AssociateDeviceToRule201LocalAddress0Type   `json:"type"`
-}
-type AssociateDeviceToRule201LocalAddress0Ip0 = string
-type AssociateDeviceToRule201LocalAddress0Ip1 = string
-type AssociateDeviceToRule_201_LocalAddress_0_Ip struct {
-	union json.RawMessage
-}
-type AssociateDeviceToRule201LocalAddress0Type string
-type AssociateDeviceToRule201LocalAddress1 struct {
-	Cidr AssociateDeviceToRule_201_LocalAddress_1_Cidr `json:"cidr"`
-	Type AssociateDeviceToRule201LocalAddress1Type     `json:"type"`
-}
-type AssociateDeviceToRule201LocalAddress1Cidr0 = string
-type AssociateDeviceToRule201LocalAddress1Cidr1 = string
-type AssociateDeviceToRule_201_LocalAddress_1_Cidr struct {
-	union json.RawMessage
-}
-type AssociateDeviceToRule201LocalAddress1Type string
-type AssociateDeviceToRule201LocalAddress2 struct {
-	EndIp   string                                    `json:"endIp"`
-	StartIp string                                    `json:"startIp"`
-	Type    AssociateDeviceToRule201LocalAddress2Type `json:"type"`
-}
-type AssociateDeviceToRule201LocalAddress2Type string
-type AssociateDeviceToRule_201_LocalAddress struct {
-	union json.RawMessage
-}
-
-// Status returns HTTPResponse.Status
-func (r AssociateDeviceToRuleResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r AssociateDeviceToRuleResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type DissociateDeviceFromRuleResponse struct {
+type DissociateDevicesFromRuleResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *struct {
-		DeviceIds      []openapi_types.UUID                      `json:"deviceIds"`
-		Id             openapi_types.UUID                        `json:"id"`
-		LocalAddress   DissociateDeviceFromRule_200_LocalAddress `json:"localAddress"`
-		OrganizationId openapi_types.UUID                        `json:"organizationId"`
+		DeviceIds      []openapi_types.UUID                       `json:"deviceIds"`
+		Id             openapi_types.UUID                         `json:"id"`
+		LocalAddress   DissociateDevicesFromRule_200_LocalAddress `json:"localAddress"`
+		OrganizationId openapi_types.UUID                         `json:"organizationId"`
 		Policy         struct {
 			Id             openapi_types.UUID `json:"id"`
 			IsLimited      bool               `json:"isLimited"`
@@ -6361,38 +8435,38 @@ type DissociateDeviceFromRuleResponse struct {
 	JSON422 *BadRequestResponse
 	JSON500 *ServerErrorResponse
 }
-type DissociateDeviceFromRule200LocalAddress0 struct {
-	Ip   DissociateDeviceFromRule_200_LocalAddress_0_Ip `json:"ip"`
-	Type DissociateDeviceFromRule200LocalAddress0Type   `json:"type"`
+type DissociateDevicesFromRule200LocalAddress0 struct {
+	Ip   DissociateDevicesFromRule_200_LocalAddress_0_Ip `json:"ip"`
+	Type DissociateDevicesFromRule200LocalAddress0Type   `json:"type"`
 }
-type DissociateDeviceFromRule200LocalAddress0Ip0 = string
-type DissociateDeviceFromRule200LocalAddress0Ip1 = string
-type DissociateDeviceFromRule_200_LocalAddress_0_Ip struct {
+type DissociateDevicesFromRule200LocalAddress0Ip0 = string
+type DissociateDevicesFromRule200LocalAddress0Ip1 = string
+type DissociateDevicesFromRule_200_LocalAddress_0_Ip struct {
 	union json.RawMessage
 }
-type DissociateDeviceFromRule200LocalAddress0Type string
-type DissociateDeviceFromRule200LocalAddress1 struct {
-	Cidr DissociateDeviceFromRule_200_LocalAddress_1_Cidr `json:"cidr"`
-	Type DissociateDeviceFromRule200LocalAddress1Type     `json:"type"`
+type DissociateDevicesFromRule200LocalAddress0Type string
+type DissociateDevicesFromRule200LocalAddress1 struct {
+	Cidr DissociateDevicesFromRule_200_LocalAddress_1_Cidr `json:"cidr"`
+	Type DissociateDevicesFromRule200LocalAddress1Type     `json:"type"`
 }
-type DissociateDeviceFromRule200LocalAddress1Cidr0 = string
-type DissociateDeviceFromRule200LocalAddress1Cidr1 = string
-type DissociateDeviceFromRule_200_LocalAddress_1_Cidr struct {
+type DissociateDevicesFromRule200LocalAddress1Cidr0 = string
+type DissociateDevicesFromRule200LocalAddress1Cidr1 = string
+type DissociateDevicesFromRule_200_LocalAddress_1_Cidr struct {
 	union json.RawMessage
 }
-type DissociateDeviceFromRule200LocalAddress1Type string
-type DissociateDeviceFromRule200LocalAddress2 struct {
-	EndIp   string                                       `json:"endIp"`
-	StartIp string                                       `json:"startIp"`
-	Type    DissociateDeviceFromRule200LocalAddress2Type `json:"type"`
+type DissociateDevicesFromRule200LocalAddress1Type string
+type DissociateDevicesFromRule200LocalAddress2 struct {
+	EndIp   string                                        `json:"endIp"`
+	StartIp string                                        `json:"startIp"`
+	Type    DissociateDevicesFromRule200LocalAddress2Type `json:"type"`
 }
-type DissociateDeviceFromRule200LocalAddress2Type string
-type DissociateDeviceFromRule_200_LocalAddress struct {
+type DissociateDevicesFromRule200LocalAddress2Type string
+type DissociateDevicesFromRule_200_LocalAddress struct {
 	union json.RawMessage
 }
 
 // Status returns HTTPResponse.Status
-func (r DissociateDeviceFromRuleResponse) Status() string {
+func (r DissociateDevicesFromRuleResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -6400,11 +8474,271 @@ func (r DissociateDeviceFromRuleResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r DissociateDeviceFromRuleResponse) StatusCode() int {
+func (r DissociateDevicesFromRuleResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
 	return 0
+}
+
+type AssociateDevicesToRuleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON201      *struct {
+		DeviceIds      []openapi_types.UUID                    `json:"deviceIds"`
+		Id             openapi_types.UUID                      `json:"id"`
+		LocalAddress   AssociateDevicesToRule_201_LocalAddress `json:"localAddress"`
+		OrganizationId openapi_types.UUID                      `json:"organizationId"`
+		Policy         struct {
+			Id             openapi_types.UUID `json:"id"`
+			IsLimited      bool               `json:"isLimited"`
+			IsShared       bool               `json:"isShared"`
+			Name           string             `json:"name"`
+			OrganizationId openapi_types.UUID `json:"organizationId"`
+		} `json:"policy"`
+	}
+	JSON401 *UnauthorizedResponse
+	JSON403 *ForbiddenResponse
+	JSON404 *NotFoundResponse
+	JSON422 *BadRequestResponse
+	JSON500 *ServerErrorResponse
+}
+type AssociateDevicesToRule201LocalAddress0 struct {
+	Ip   AssociateDevicesToRule_201_LocalAddress_0_Ip `json:"ip"`
+	Type AssociateDevicesToRule201LocalAddress0Type   `json:"type"`
+}
+type AssociateDevicesToRule201LocalAddress0Ip0 = string
+type AssociateDevicesToRule201LocalAddress0Ip1 = string
+type AssociateDevicesToRule_201_LocalAddress_0_Ip struct {
+	union json.RawMessage
+}
+type AssociateDevicesToRule201LocalAddress0Type string
+type AssociateDevicesToRule201LocalAddress1 struct {
+	Cidr AssociateDevicesToRule_201_LocalAddress_1_Cidr `json:"cidr"`
+	Type AssociateDevicesToRule201LocalAddress1Type     `json:"type"`
+}
+type AssociateDevicesToRule201LocalAddress1Cidr0 = string
+type AssociateDevicesToRule201LocalAddress1Cidr1 = string
+type AssociateDevicesToRule_201_LocalAddress_1_Cidr struct {
+	union json.RawMessage
+}
+type AssociateDevicesToRule201LocalAddress1Type string
+type AssociateDevicesToRule201LocalAddress2 struct {
+	EndIp   string                                     `json:"endIp"`
+	StartIp string                                     `json:"startIp"`
+	Type    AssociateDevicesToRule201LocalAddress2Type `json:"type"`
+}
+type AssociateDevicesToRule201LocalAddress2Type string
+type AssociateDevicesToRule_201_LocalAddress struct {
+	union json.RawMessage
+}
+
+// Status returns HTTPResponse.Status
+func (r AssociateDevicesToRuleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AssociateDevicesToRuleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// DeleteActiveDirectoryWithResponse request returning *DeleteActiveDirectoryResponse
+func (c *ClientWithResponses) DeleteActiveDirectoryWithResponse(ctx context.Context, params *DeleteActiveDirectoryParams, reqEditors ...RequestEditorFn) (*DeleteActiveDirectoryResponse, error) {
+	rsp, err := c.DeleteActiveDirectory(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteActiveDirectoryResponse(rsp)
+}
+
+// GetActiveDirectoryWithResponse request returning *GetActiveDirectoryResponse
+func (c *ClientWithResponses) GetActiveDirectoryWithResponse(ctx context.Context, params *GetActiveDirectoryParams, reqEditors ...RequestEditorFn) (*GetActiveDirectoryResponse, error) {
+	rsp, err := c.GetActiveDirectory(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetActiveDirectoryResponse(rsp)
+}
+
+// CreateActiveDirectoryWithBodyWithResponse request with arbitrary body returning *CreateActiveDirectoryResponse
+func (c *ClientWithResponses) CreateActiveDirectoryWithBodyWithResponse(ctx context.Context, params *CreateActiveDirectoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateActiveDirectoryResponse, error) {
+	rsp, err := c.CreateActiveDirectoryWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateActiveDirectoryResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateActiveDirectoryWithResponse(ctx context.Context, params *CreateActiveDirectoryParams, body CreateActiveDirectoryJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateActiveDirectoryResponse, error) {
+	rsp, err := c.CreateActiveDirectory(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateActiveDirectoryResponse(rsp)
+}
+
+// UpdateActiveDirectoryWithBodyWithResponse request with arbitrary body returning *UpdateActiveDirectoryResponse
+func (c *ClientWithResponses) UpdateActiveDirectoryWithBodyWithResponse(ctx context.Context, params *UpdateActiveDirectoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateActiveDirectoryResponse, error) {
+	rsp, err := c.UpdateActiveDirectoryWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateActiveDirectoryResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateActiveDirectoryWithResponse(ctx context.Context, params *UpdateActiveDirectoryParams, body UpdateActiveDirectoryJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateActiveDirectoryResponse, error) {
+	rsp, err := c.UpdateActiveDirectory(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateActiveDirectoryResponse(rsp)
+}
+
+// GetActiveDirectoryDnsRoutesWithResponse request returning *GetActiveDirectoryDnsRoutesResponse
+func (c *ClientWithResponses) GetActiveDirectoryDnsRoutesWithResponse(ctx context.Context, params *GetActiveDirectoryDnsRoutesParams, reqEditors ...RequestEditorFn) (*GetActiveDirectoryDnsRoutesResponse, error) {
+	rsp, err := c.GetActiveDirectoryDnsRoutes(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetActiveDirectoryDnsRoutesResponse(rsp)
+}
+
+// GetActiveDirectoryGroupsWithResponse request returning *GetActiveDirectoryGroupsResponse
+func (c *ClientWithResponses) GetActiveDirectoryGroupsWithResponse(ctx context.Context, params *GetActiveDirectoryGroupsParams, reqEditors ...RequestEditorFn) (*GetActiveDirectoryGroupsResponse, error) {
+	rsp, err := c.GetActiveDirectoryGroups(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetActiveDirectoryGroupsResponse(rsp)
+}
+
+// GetActiveDirectoryGroupConflictsWithResponse request returning *GetActiveDirectoryGroupConflictsResponse
+func (c *ClientWithResponses) GetActiveDirectoryGroupConflictsWithResponse(ctx context.Context, params *GetActiveDirectoryGroupConflictsParams, reqEditors ...RequestEditorFn) (*GetActiveDirectoryGroupConflictsResponse, error) {
+	rsp, err := c.GetActiveDirectoryGroupConflicts(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetActiveDirectoryGroupConflictsResponse(rsp)
+}
+
+// ResolveActiveDirectoryGroupConflictsWithBodyWithResponse request with arbitrary body returning *ResolveActiveDirectoryGroupConflictsResponse
+func (c *ClientWithResponses) ResolveActiveDirectoryGroupConflictsWithBodyWithResponse(ctx context.Context, params *ResolveActiveDirectoryGroupConflictsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ResolveActiveDirectoryGroupConflictsResponse, error) {
+	rsp, err := c.ResolveActiveDirectoryGroupConflictsWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResolveActiveDirectoryGroupConflictsResponse(rsp)
+}
+
+func (c *ClientWithResponses) ResolveActiveDirectoryGroupConflictsWithResponse(ctx context.Context, params *ResolveActiveDirectoryGroupConflictsParams, body ResolveActiveDirectoryGroupConflictsJSONRequestBody, reqEditors ...RequestEditorFn) (*ResolveActiveDirectoryGroupConflictsResponse, error) {
+	rsp, err := c.ResolveActiveDirectoryGroupConflicts(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResolveActiveDirectoryGroupConflictsResponse(rsp)
+}
+
+// GetActiveDirectoryRulesWithResponse request returning *GetActiveDirectoryRulesResponse
+func (c *ClientWithResponses) GetActiveDirectoryRulesWithResponse(ctx context.Context, params *GetActiveDirectoryRulesParams, reqEditors ...RequestEditorFn) (*GetActiveDirectoryRulesResponse, error) {
+	rsp, err := c.GetActiveDirectoryRules(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetActiveDirectoryRulesResponse(rsp)
+}
+
+// CreateActiveDirectoryGroupRuleWithBodyWithResponse request with arbitrary body returning *CreateActiveDirectoryGroupRuleResponse
+func (c *ClientWithResponses) CreateActiveDirectoryGroupRuleWithBodyWithResponse(ctx context.Context, params *CreateActiveDirectoryGroupRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateActiveDirectoryGroupRuleResponse, error) {
+	rsp, err := c.CreateActiveDirectoryGroupRuleWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateActiveDirectoryGroupRuleResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateActiveDirectoryGroupRuleWithResponse(ctx context.Context, params *CreateActiveDirectoryGroupRuleParams, body CreateActiveDirectoryGroupRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateActiveDirectoryGroupRuleResponse, error) {
+	rsp, err := c.CreateActiveDirectoryGroupRule(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateActiveDirectoryGroupRuleResponse(rsp)
+}
+
+// CreateActiveDirectoryUserRuleWithBodyWithResponse request with arbitrary body returning *CreateActiveDirectoryUserRuleResponse
+func (c *ClientWithResponses) CreateActiveDirectoryUserRuleWithBodyWithResponse(ctx context.Context, params *CreateActiveDirectoryUserRuleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateActiveDirectoryUserRuleResponse, error) {
+	rsp, err := c.CreateActiveDirectoryUserRuleWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateActiveDirectoryUserRuleResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateActiveDirectoryUserRuleWithResponse(ctx context.Context, params *CreateActiveDirectoryUserRuleParams, body CreateActiveDirectoryUserRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateActiveDirectoryUserRuleResponse, error) {
+	rsp, err := c.CreateActiveDirectoryUserRule(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateActiveDirectoryUserRuleResponse(rsp)
+}
+
+// DeleteActiveDirectoryRuleWithResponse request returning *DeleteActiveDirectoryRuleResponse
+func (c *ClientWithResponses) DeleteActiveDirectoryRuleWithResponse(ctx context.Context, ruleId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteActiveDirectoryRuleResponse, error) {
+	rsp, err := c.DeleteActiveDirectoryRule(ctx, ruleId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteActiveDirectoryRuleResponse(rsp)
+}
+
+// UpdateActiveDirectoryRuleWithBodyWithResponse request with arbitrary body returning *UpdateActiveDirectoryRuleResponse
+func (c *ClientWithResponses) UpdateActiveDirectoryRuleWithBodyWithResponse(ctx context.Context, ruleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateActiveDirectoryRuleResponse, error) {
+	rsp, err := c.UpdateActiveDirectoryRuleWithBody(ctx, ruleId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateActiveDirectoryRuleResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateActiveDirectoryRuleWithResponse(ctx context.Context, ruleId openapi_types.UUID, body UpdateActiveDirectoryRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateActiveDirectoryRuleResponse, error) {
+	rsp, err := c.UpdateActiveDirectoryRule(ctx, ruleId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateActiveDirectoryRuleResponse(rsp)
+}
+
+// GetActiveDirectorySessionsWithResponse request returning *GetActiveDirectorySessionsResponse
+func (c *ClientWithResponses) GetActiveDirectorySessionsWithResponse(ctx context.Context, params *GetActiveDirectorySessionsParams, reqEditors ...RequestEditorFn) (*GetActiveDirectorySessionsResponse, error) {
+	rsp, err := c.GetActiveDirectorySessions(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetActiveDirectorySessionsResponse(rsp)
+}
+
+// DeleteActiveDirectorySessionWithResponse request returning *DeleteActiveDirectorySessionResponse
+func (c *ClientWithResponses) DeleteActiveDirectorySessionWithResponse(ctx context.Context, sessionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteActiveDirectorySessionResponse, error) {
+	rsp, err := c.DeleteActiveDirectorySession(ctx, sessionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteActiveDirectorySessionResponse(rsp)
+}
+
+// GetActiveDirectoryUsersWithResponse request returning *GetActiveDirectoryUsersResponse
+func (c *ClientWithResponses) GetActiveDirectoryUsersWithResponse(ctx context.Context, params *GetActiveDirectoryUsersParams, reqEditors ...RequestEditorFn) (*GetActiveDirectoryUsersResponse, error) {
+	rsp, err := c.GetActiveDirectoryUsers(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetActiveDirectoryUsersResponse(rsp)
 }
 
 // GetDevicesWithResponse request returning *GetDevicesResponse
@@ -6607,13 +8941,21 @@ func (c *ClientWithResponses) AssociateCloudBoxDnsRouteWithResponse(ctx context.
 	return ParseAssociateCloudBoxDnsRouteResponse(rsp)
 }
 
-// DisassociateCloudBoxDnsRouteWithResponse request returning *DisassociateCloudBoxDnsRouteResponse
-func (c *ClientWithResponses) DisassociateCloudBoxDnsRouteWithResponse(ctx context.Context, dnsRouteId openapi_types.UUID, cloudboxId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DisassociateCloudBoxDnsRouteResponse, error) {
-	rsp, err := c.DisassociateCloudBoxDnsRoute(ctx, dnsRouteId, cloudboxId, reqEditors...)
+// DisassociateCloudBoxDnsRouteDevicesWithBodyWithResponse request with arbitrary body returning *DisassociateCloudBoxDnsRouteDevicesResponse
+func (c *ClientWithResponses) DisassociateCloudBoxDnsRouteDevicesWithBodyWithResponse(ctx context.Context, dnsRouteId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DisassociateCloudBoxDnsRouteDevicesResponse, error) {
+	rsp, err := c.DisassociateCloudBoxDnsRouteDevicesWithBody(ctx, dnsRouteId, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseDisassociateCloudBoxDnsRouteResponse(rsp)
+	return ParseDisassociateCloudBoxDnsRouteDevicesResponse(rsp)
+}
+
+func (c *ClientWithResponses) DisassociateCloudBoxDnsRouteDevicesWithResponse(ctx context.Context, dnsRouteId openapi_types.UUID, body DisassociateCloudBoxDnsRouteDevicesJSONRequestBody, reqEditors ...RequestEditorFn) (*DisassociateCloudBoxDnsRouteDevicesResponse, error) {
+	rsp, err := c.DisassociateCloudBoxDnsRouteDevices(ctx, dnsRouteId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDisassociateCloudBoxDnsRouteDevicesResponse(rsp)
 }
 
 // AssociateEndPointDnsRouteWithBodyWithResponse request with arbitrary body returning *AssociateEndPointDnsRouteResponse
@@ -6931,30 +9273,1051 @@ func (c *ClientWithResponses) DeleteRuleWithResponse(ctx context.Context, ruleId
 	return ParseDeleteRuleResponse(rsp)
 }
 
-// AssociateDeviceToRuleWithBodyWithResponse request with arbitrary body returning *AssociateDeviceToRuleResponse
-func (c *ClientWithResponses) AssociateDeviceToRuleWithBodyWithResponse(ctx context.Context, ruleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssociateDeviceToRuleResponse, error) {
-	rsp, err := c.AssociateDeviceToRuleWithBody(ctx, ruleId, contentType, body, reqEditors...)
+// DissociateDevicesFromRuleWithBodyWithResponse request with arbitrary body returning *DissociateDevicesFromRuleResponse
+func (c *ClientWithResponses) DissociateDevicesFromRuleWithBodyWithResponse(ctx context.Context, ruleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DissociateDevicesFromRuleResponse, error) {
+	rsp, err := c.DissociateDevicesFromRuleWithBody(ctx, ruleId, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseAssociateDeviceToRuleResponse(rsp)
+	return ParseDissociateDevicesFromRuleResponse(rsp)
 }
 
-func (c *ClientWithResponses) AssociateDeviceToRuleWithResponse(ctx context.Context, ruleId openapi_types.UUID, body AssociateDeviceToRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*AssociateDeviceToRuleResponse, error) {
-	rsp, err := c.AssociateDeviceToRule(ctx, ruleId, body, reqEditors...)
+func (c *ClientWithResponses) DissociateDevicesFromRuleWithResponse(ctx context.Context, ruleId openapi_types.UUID, body DissociateDevicesFromRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*DissociateDevicesFromRuleResponse, error) {
+	rsp, err := c.DissociateDevicesFromRule(ctx, ruleId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseAssociateDeviceToRuleResponse(rsp)
+	return ParseDissociateDevicesFromRuleResponse(rsp)
 }
 
-// DissociateDeviceFromRuleWithResponse request returning *DissociateDeviceFromRuleResponse
-func (c *ClientWithResponses) DissociateDeviceFromRuleWithResponse(ctx context.Context, ruleId openapi_types.UUID, deviceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DissociateDeviceFromRuleResponse, error) {
-	rsp, err := c.DissociateDeviceFromRule(ctx, ruleId, deviceId, reqEditors...)
+// AssociateDevicesToRuleWithBodyWithResponse request with arbitrary body returning *AssociateDevicesToRuleResponse
+func (c *ClientWithResponses) AssociateDevicesToRuleWithBodyWithResponse(ctx context.Context, ruleId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssociateDevicesToRuleResponse, error) {
+	rsp, err := c.AssociateDevicesToRuleWithBody(ctx, ruleId, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseDissociateDeviceFromRuleResponse(rsp)
+	return ParseAssociateDevicesToRuleResponse(rsp)
+}
+
+func (c *ClientWithResponses) AssociateDevicesToRuleWithResponse(ctx context.Context, ruleId openapi_types.UUID, body AssociateDevicesToRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*AssociateDevicesToRuleResponse, error) {
+	rsp, err := c.AssociateDevicesToRule(ctx, ruleId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAssociateDevicesToRuleResponse(rsp)
+}
+
+// ParseDeleteActiveDirectoryResponse parses an HTTP response from a DeleteActiveDirectoryWithResponse call
+func ParseDeleteActiveDirectoryResponse(rsp *http.Response) (*DeleteActiveDirectoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteActiveDirectoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetActiveDirectoryResponse parses an HTTP response from a GetActiveDirectoryWithResponse call
+func ParseGetActiveDirectoryResponse(rsp *http.Response) (*GetActiveDirectoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetActiveDirectoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			LastSyncAt *time.Time `json:"lastSyncAt"`
+			Password   string     `json:"password"`
+			Username   string     `json:"username"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateActiveDirectoryResponse parses an HTTP response from a CreateActiveDirectoryWithResponse call
+func ParseCreateActiveDirectoryResponse(rsp *http.Response) (*CreateActiveDirectoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateActiveDirectoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest struct {
+			LastSyncAt *time.Time `json:"lastSyncAt"`
+			Password   string     `json:"password"`
+			Username   string     `json:"username"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ConflictResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateActiveDirectoryResponse parses an HTTP response from a UpdateActiveDirectoryWithResponse call
+func ParseUpdateActiveDirectoryResponse(rsp *http.Response) (*UpdateActiveDirectoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateActiveDirectoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			LastSyncAt *time.Time `json:"lastSyncAt"`
+			Password   string     `json:"password"`
+			Username   string     `json:"username"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetActiveDirectoryDnsRoutesResponse parses an HTTP response from a GetActiveDirectoryDnsRoutesWithResponse call
+func ParseGetActiveDirectoryDnsRoutesResponse(rsp *http.Response) (*GetActiveDirectoryDnsRoutesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetActiveDirectoryDnsRoutesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []struct {
+			DeviceIds         []openapi_types.UUID                 `json:"deviceIds"`
+			Domain            string                               `json:"domain"`
+			EndPointPolicyIds []openapi_types.UUID                 `json:"endPointPolicyIds"`
+			Id                openapi_types.UUID                   `json:"id"`
+			OrganizationId    openapi_types.UUID                   `json:"organizationId"`
+			PrimaryIp         string                               `json:"primaryIp"`
+			SecondaryIp       *string                              `json:"secondaryIp,omitempty"`
+			Source            GetActiveDirectoryDnsRoutes200Source `json:"source"`
+			Target            GetActiveDirectoryDnsRoutes200Target `json:"target"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetActiveDirectoryGroupsResponse parses an HTTP response from a GetActiveDirectoryGroupsWithResponse call
+func ParseGetActiveDirectoryGroupsResponse(rsp *http.Response) (*GetActiveDirectoryGroupsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetActiveDirectoryGroupsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data []struct {
+				GroupName string             `json:"groupName"`
+				Id        openapi_types.UUID `json:"id"`
+			} `json:"data"`
+			Links struct {
+				First string  `json:"first"`
+				Last  string  `json:"last"`
+				Next  *string `json:"next,omitempty"`
+				Prev  *string `json:"prev,omitempty"`
+				Self  string  `json:"self"`
+			} `json:"links"`
+			Total int `json:"total"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetActiveDirectoryGroupConflictsResponse parses an HTTP response from a GetActiveDirectoryGroupConflictsWithResponse call
+func ParseGetActiveDirectoryGroupConflictsResponse(rsp *http.Response) (*GetActiveDirectoryGroupConflictsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetActiveDirectoryGroupConflictsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []struct {
+			ConflictingUsers []struct {
+				Id       openapi_types.UUID `json:"id"`
+				Name     string             `json:"name"`
+				Surname  string             `json:"surname"`
+				Username string             `json:"username"`
+			} `json:"conflictingUsers"`
+			Id     openapi_types.UUID `json:"id"`
+			Name   string             `json:"name"`
+			Policy string             `json:"policy"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseResolveActiveDirectoryGroupConflictsResponse parses an HTTP response from a ResolveActiveDirectoryGroupConflictsWithResponse call
+func ParseResolveActiveDirectoryGroupConflictsResponse(rsp *http.Response) (*ResolveActiveDirectoryGroupConflictsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ResolveActiveDirectoryGroupConflictsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetActiveDirectoryRulesResponse parses an HTTP response from a GetActiveDirectoryRulesWithResponse call
+func ParseGetActiveDirectoryRulesResponse(rsp *http.Response) (*GetActiveDirectoryRulesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetActiveDirectoryRulesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []GetActiveDirectoryRules_200_Item
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateActiveDirectoryGroupRuleResponse parses an HTTP response from a CreateActiveDirectoryGroupRuleWithResponse call
+func ParseCreateActiveDirectoryGroupRuleResponse(rsp *http.Response) (*CreateActiveDirectoryGroupRuleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateActiveDirectoryGroupRuleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest struct {
+			union json.RawMessage
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateActiveDirectoryUserRuleResponse parses an HTTP response from a CreateActiveDirectoryUserRuleWithResponse call
+func ParseCreateActiveDirectoryUserRuleResponse(rsp *http.Response) (*CreateActiveDirectoryUserRuleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateActiveDirectoryUserRuleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest struct {
+			union json.RawMessage
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteActiveDirectoryRuleResponse parses an HTTP response from a DeleteActiveDirectoryRuleWithResponse call
+func ParseDeleteActiveDirectoryRuleResponse(rsp *http.Response) (*DeleteActiveDirectoryRuleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteActiveDirectoryRuleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateActiveDirectoryRuleResponse parses an HTTP response from a UpdateActiveDirectoryRuleWithResponse call
+func ParseUpdateActiveDirectoryRuleResponse(rsp *http.Response) (*UpdateActiveDirectoryRuleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateActiveDirectoryRuleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			union json.RawMessage
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetActiveDirectorySessionsResponse parses an HTTP response from a GetActiveDirectorySessionsWithResponse call
+func ParseGetActiveDirectorySessionsResponse(rsp *http.Response) (*GetActiveDirectorySessionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetActiveDirectorySessionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data []struct {
+				ClosedAt     *time.Time                              `json:"closedAt"`
+				Id           openapi_types.UUID                      `json:"id"`
+				LocalAddress string                                  `json:"localAddress"`
+				LoginAt      time.Time                               `json:"loginAt"`
+				Policy       string                                  `json:"policy"`
+				Status       GetActiveDirectorySessions200DataStatus `json:"status"`
+				User         struct {
+					Id       openapi_types.UUID `json:"id"`
+					Name     string             `json:"name"`
+					Surname  string             `json:"surname"`
+					Username string             `json:"username"`
+				} `json:"user"`
+			} `json:"data"`
+			Links struct {
+				First string  `json:"first"`
+				Last  string  `json:"last"`
+				Next  *string `json:"next,omitempty"`
+				Prev  *string `json:"prev,omitempty"`
+				Self  string  `json:"self"`
+			} `json:"links"`
+			Total int `json:"total"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteActiveDirectorySessionResponse parses an HTTP response from a DeleteActiveDirectorySessionWithResponse call
+func ParseDeleteActiveDirectorySessionResponse(rsp *http.Response) (*DeleteActiveDirectorySessionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteActiveDirectorySessionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetActiveDirectoryUsersResponse parses an HTTP response from a GetActiveDirectoryUsersWithResponse call
+func ParseGetActiveDirectoryUsersResponse(rsp *http.Response) (*GetActiveDirectoryUsersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetActiveDirectoryUsersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data []struct {
+				Groups []struct {
+					GroupName string             `json:"groupName"`
+					Id        openapi_types.UUID `json:"id"`
+				} `json:"groups"`
+				Id       openapi_types.UUID `json:"id"`
+				Name     string             `json:"name"`
+				Surname  string             `json:"surname"`
+				Username string             `json:"username"`
+			} `json:"data"`
+			Links struct {
+				First string  `json:"first"`
+				Last  string  `json:"last"`
+				Next  *string `json:"next,omitempty"`
+				Prev  *string `json:"prev,omitempty"`
+				Self  string  `json:"self"`
+			} `json:"links"`
+			Total int `json:"total"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest UnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ForbiddenResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest BadRequestResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ServerErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
 }
 
 // ParseGetDevicesResponse parses an HTTP response from a GetDevicesWithResponse call
@@ -8203,15 +11566,15 @@ func ParseAssociateCloudBoxDnsRouteResponse(rsp *http.Response) (*AssociateCloud
 	return response, nil
 }
 
-// ParseDisassociateCloudBoxDnsRouteResponse parses an HTTP response from a DisassociateCloudBoxDnsRouteWithResponse call
-func ParseDisassociateCloudBoxDnsRouteResponse(rsp *http.Response) (*DisassociateCloudBoxDnsRouteResponse, error) {
+// ParseDisassociateCloudBoxDnsRouteDevicesResponse parses an HTTP response from a DisassociateCloudBoxDnsRouteDevicesWithResponse call
+func ParseDisassociateCloudBoxDnsRouteDevicesResponse(rsp *http.Response) (*DisassociateCloudBoxDnsRouteDevicesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &DisassociateCloudBoxDnsRouteResponse{
+	response := &DisassociateCloudBoxDnsRouteDevicesResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -8219,13 +11582,13 @@ func ParseDisassociateCloudBoxDnsRouteResponse(rsp *http.Response) (*Disassociat
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			DeviceIds          []openapi_types.UUID                  `json:"deviceIds"`
-			Domain             string                                `json:"domain"`
-			Id                 openapi_types.UUID                    `json:"id"`
-			OrganizationId     openapi_types.UUID                    `json:"organizationId"`
-			PrimaryForwardIp   string                                `json:"primaryForwardIp"`
-			SecondaryForwardIp *string                               `json:"secondaryForwardIp,omitempty"`
-			Target             DisassociateCloudBoxDnsRoute200Target `json:"target"`
+			DeviceIds          []openapi_types.UUID                         `json:"deviceIds"`
+			Domain             string                                       `json:"domain"`
+			Id                 openapi_types.UUID                           `json:"id"`
+			OrganizationId     openapi_types.UUID                           `json:"organizationId"`
+			PrimaryForwardIp   string                                       `json:"primaryForwardIp"`
+			SecondaryForwardIp *string                                      `json:"secondaryForwardIp,omitempty"`
+			Target             DisassociateCloudBoxDnsRouteDevices200Target `json:"target"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -10198,26 +13561,26 @@ func ParseDeleteRuleResponse(rsp *http.Response) (*DeleteRuleResponse, error) {
 	return response, nil
 }
 
-// ParseAssociateDeviceToRuleResponse parses an HTTP response from a AssociateDeviceToRuleWithResponse call
-func ParseAssociateDeviceToRuleResponse(rsp *http.Response) (*AssociateDeviceToRuleResponse, error) {
+// ParseDissociateDevicesFromRuleResponse parses an HTTP response from a DissociateDevicesFromRuleWithResponse call
+func ParseDissociateDevicesFromRuleResponse(rsp *http.Response) (*DissociateDevicesFromRuleResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &AssociateDeviceToRuleResponse{
+	response := &DissociateDevicesFromRuleResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			DeviceIds      []openapi_types.UUID                   `json:"deviceIds"`
-			Id             openapi_types.UUID                     `json:"id"`
-			LocalAddress   AssociateDeviceToRule_201_LocalAddress `json:"localAddress"`
-			OrganizationId openapi_types.UUID                     `json:"organizationId"`
+			DeviceIds      []openapi_types.UUID                       `json:"deviceIds"`
+			Id             openapi_types.UUID                         `json:"id"`
+			LocalAddress   DissociateDevicesFromRule_200_LocalAddress `json:"localAddress"`
+			OrganizationId openapi_types.UUID                         `json:"organizationId"`
 			Policy         struct {
 				Id             openapi_types.UUID `json:"id"`
 				IsLimited      bool               `json:"isLimited"`
@@ -10229,7 +13592,7 @@ func ParseAssociateDeviceToRuleResponse(rsp *http.Response) (*AssociateDeviceToR
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON201 = &dest
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest UnauthorizedResponse
@@ -10271,26 +13634,26 @@ func ParseAssociateDeviceToRuleResponse(rsp *http.Response) (*AssociateDeviceToR
 	return response, nil
 }
 
-// ParseDissociateDeviceFromRuleResponse parses an HTTP response from a DissociateDeviceFromRuleWithResponse call
-func ParseDissociateDeviceFromRuleResponse(rsp *http.Response) (*DissociateDeviceFromRuleResponse, error) {
+// ParseAssociateDevicesToRuleResponse parses an HTTP response from a AssociateDevicesToRuleWithResponse call
+func ParseAssociateDevicesToRuleResponse(rsp *http.Response) (*AssociateDevicesToRuleResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &DissociateDeviceFromRuleResponse{
+	response := &AssociateDevicesToRuleResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
 		var dest struct {
-			DeviceIds      []openapi_types.UUID                      `json:"deviceIds"`
-			Id             openapi_types.UUID                        `json:"id"`
-			LocalAddress   DissociateDeviceFromRule_200_LocalAddress `json:"localAddress"`
-			OrganizationId openapi_types.UUID                        `json:"organizationId"`
+			DeviceIds      []openapi_types.UUID                    `json:"deviceIds"`
+			Id             openapi_types.UUID                      `json:"id"`
+			LocalAddress   AssociateDevicesToRule_201_LocalAddress `json:"localAddress"`
+			OrganizationId openapi_types.UUID                      `json:"organizationId"`
 			Policy         struct {
 				Id             openapi_types.UUID `json:"id"`
 				IsLimited      bool               `json:"isLimited"`
@@ -10302,7 +13665,7 @@ func ParseDissociateDeviceFromRuleResponse(rsp *http.Response) (*DissociateDevic
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON200 = &dest
+		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest UnauthorizedResponse
