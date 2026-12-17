@@ -344,6 +344,9 @@ type CreateScheduledReportJSONBody struct {
 	Recipients []openapi_types.Email                  `json:"recipients"`
 	Reports    []string                               `json:"reports"`
 
+	// RouterIds Router networks are resolved when the report runs.
+	RouterIds *[]openapi_types.UUID `json:"routerIds,omitempty"`
+
 	// TimeRangeEnd Local end time on the hour, or 24:00 for the end of the day.
 	TimeRangeEnd *string `json:"timeRangeEnd,omitempty"`
 
@@ -378,13 +381,16 @@ type UpdateScheduledReportJSONBody struct {
 	Interval   *UpdateScheduledReportJSONBodyInterval `json:"interval,omitempty"`
 	Language   *string                                `json:"language,omitempty"`
 
-	// NetworkIds An empty list selects all networks. Omit to leave unchanged.
+	// NetworkIds An empty list removes selected networks. Omit to leave unchanged. All networks are selected only when no networks are selected directly or through routers.
 	NetworkIds *[]openapi_types.UUID `json:"networkIds,omitempty"`
 
 	// PolicyIds An empty list selects all policies. Omit to leave unchanged.
 	PolicyIds  *[]openapi_types.UUID  `json:"policyIds,omitempty"`
 	Recipients *[]openapi_types.Email `json:"recipients,omitempty"`
 	Reports    *[]string              `json:"reports,omitempty"`
+
+	// RouterIds An empty list removes selected routers. Omit to leave unchanged. Router networks are resolved when the report runs.
+	RouterIds *[]openapi_types.UUID `json:"routerIds,omitempty"`
 
 	// TimeRangeEnd Local end time on the hour, or 24:00 for the end of the day.
 	TimeRangeEnd *string `json:"timeRangeEnd,omitempty"`
@@ -2836,6 +2842,10 @@ type ListScheduledReportsResponse struct {
 			Id         openapi_types.UUID `json:"id"`
 			ReportType string             `json:"reportType"`
 		} `json:"reports,omitempty"`
+		Routers *[]struct {
+			Id       openapi_types.UUID `json:"id"`
+			RouterId openapi_types.UUID `json:"routerId"`
+		} `json:"routers,omitempty"`
 		TimeRangeEnd   string             `json:"timeRangeEnd"`
 		TimeRangeStart string             `json:"timeRangeStart"`
 		Timezone       string             `json:"timezone"`
@@ -2896,6 +2906,10 @@ type CreateScheduledReportResponse struct {
 			Id         openapi_types.UUID `json:"id"`
 			ReportType string             `json:"reportType"`
 		} `json:"reports,omitempty"`
+		Routers *[]struct {
+			Id       openapi_types.UUID `json:"id"`
+			RouterId openapi_types.UUID `json:"routerId"`
+		} `json:"routers,omitempty"`
 		TimeRangeEnd   string             `json:"timeRangeEnd"`
 		TimeRangeStart string             `json:"timeRangeStart"`
 		Timezone       string             `json:"timezone"`
@@ -2982,6 +2996,10 @@ type GetScheduledReportResponse struct {
 			Id         openapi_types.UUID `json:"id"`
 			ReportType string             `json:"reportType"`
 		} `json:"reports,omitempty"`
+		Routers *[]struct {
+			Id       openapi_types.UUID `json:"id"`
+			RouterId openapi_types.UUID `json:"routerId"`
+		} `json:"routers,omitempty"`
 		TimeRangeEnd   string             `json:"timeRangeEnd"`
 		TimeRangeStart string             `json:"timeRangeStart"`
 		Timezone       string             `json:"timezone"`
@@ -3042,6 +3060,10 @@ type UpdateScheduledReportResponse struct {
 			Id         openapi_types.UUID `json:"id"`
 			ReportType string             `json:"reportType"`
 		} `json:"reports,omitempty"`
+		Routers *[]struct {
+			Id       openapi_types.UUID `json:"id"`
+			RouterId openapi_types.UUID `json:"routerId"`
+		} `json:"routers,omitempty"`
 		TimeRangeEnd   string             `json:"timeRangeEnd"`
 		TimeRangeStart string             `json:"timeRangeStart"`
 		Timezone       string             `json:"timezone"`
@@ -3102,6 +3124,10 @@ type ToggleScheduledReportResponse struct {
 			Id         openapi_types.UUID `json:"id"`
 			ReportType string             `json:"reportType"`
 		} `json:"reports,omitempty"`
+		Routers *[]struct {
+			Id       openapi_types.UUID `json:"id"`
+			RouterId openapi_types.UUID `json:"routerId"`
+		} `json:"routers,omitempty"`
 		TimeRangeEnd   string             `json:"timeRangeEnd"`
 		TimeRangeStart string             `json:"timeRangeStart"`
 		Timezone       string             `json:"timezone"`
@@ -3934,6 +3960,10 @@ func ParseListScheduledReportsResponse(rsp *http.Response) (*ListScheduledReport
 				Id         openapi_types.UUID `json:"id"`
 				ReportType string             `json:"reportType"`
 			} `json:"reports,omitempty"`
+			Routers *[]struct {
+				Id       openapi_types.UUID `json:"id"`
+				RouterId openapi_types.UUID `json:"routerId"`
+			} `json:"routers,omitempty"`
 			TimeRangeEnd   string             `json:"timeRangeEnd"`
 			TimeRangeStart string             `json:"timeRangeStart"`
 			Timezone       string             `json:"timezone"`
@@ -4027,6 +4057,10 @@ func ParseCreateScheduledReportResponse(rsp *http.Response) (*CreateScheduledRep
 				Id         openapi_types.UUID `json:"id"`
 				ReportType string             `json:"reportType"`
 			} `json:"reports,omitempty"`
+			Routers *[]struct {
+				Id       openapi_types.UUID `json:"id"`
+				RouterId openapi_types.UUID `json:"routerId"`
+			} `json:"routers,omitempty"`
 			TimeRangeEnd   string             `json:"timeRangeEnd"`
 			TimeRangeStart string             `json:"timeRangeStart"`
 			Timezone       string             `json:"timezone"`
@@ -4174,6 +4208,10 @@ func ParseGetScheduledReportResponse(rsp *http.Response) (*GetScheduledReportRes
 				Id         openapi_types.UUID `json:"id"`
 				ReportType string             `json:"reportType"`
 			} `json:"reports,omitempty"`
+			Routers *[]struct {
+				Id       openapi_types.UUID `json:"id"`
+				RouterId openapi_types.UUID `json:"routerId"`
+			} `json:"routers,omitempty"`
 			TimeRangeEnd   string             `json:"timeRangeEnd"`
 			TimeRangeStart string             `json:"timeRangeStart"`
 			Timezone       string             `json:"timezone"`
@@ -4267,6 +4305,10 @@ func ParseUpdateScheduledReportResponse(rsp *http.Response) (*UpdateScheduledRep
 				Id         openapi_types.UUID `json:"id"`
 				ReportType string             `json:"reportType"`
 			} `json:"reports,omitempty"`
+			Routers *[]struct {
+				Id       openapi_types.UUID `json:"id"`
+				RouterId openapi_types.UUID `json:"routerId"`
+			} `json:"routers,omitempty"`
 			TimeRangeEnd   string             `json:"timeRangeEnd"`
 			TimeRangeStart string             `json:"timeRangeStart"`
 			Timezone       string             `json:"timezone"`
@@ -4360,6 +4402,10 @@ func ParseToggleScheduledReportResponse(rsp *http.Response) (*ToggleScheduledRep
 				Id         openapi_types.UUID `json:"id"`
 				ReportType string             `json:"reportType"`
 			} `json:"reports,omitempty"`
+			Routers *[]struct {
+				Id       openapi_types.UUID `json:"id"`
+				RouterId openapi_types.UUID `json:"routerId"`
+			} `json:"routers,omitempty"`
 			TimeRangeEnd   string             `json:"timeRangeEnd"`
 			TimeRangeStart string             `json:"timeRangeStart"`
 			Timezone       string             `json:"timezone"`
